@@ -1,6 +1,6 @@
 # Blok 1 — ściągawka projektu (faza 1, VM Ubuntu 24.04)
 
-Trzymajcie ten plik otwarty obok terminala podczas 3 godzin projektu. Plan minutowy jest w [`BLOK_1_projekt.md`](BLOK_1_projekt.md), a ogólne podstawy (terminal, Git/DVC, MLflow) w [ściągawce z laboratorium](../../labs-PL/BLOK_1_SCIAGA.md). Ta ściąga dotyczy tylko projektu.
+Trzymajcie ten plik otwarty obok terminala podczas 3 godzin projektu. Plan minutowy jest w [`BLOK_1_projekt.md`](BLOK_1_projekt.md), a ogólne podstawy (terminal, Git/DVC, MLflow) w [ściągawce z laboratorium](../../labs-9-hours-PL/BLOK_1_SCIAGA.md). Ta ściąga dotyczy tylko projektu.
 
 ## 1. Trzy rzeczy do sprawdzenia przed każdym poleceniem
 
@@ -46,13 +46,13 @@ Możecie przepisać, ale **każde pole przeczytajcie i zostawcie tylko to, z czy
 
 | Plik w `~/mlops/projekt-ZESPOL` | Skąd | Do czego | W Gicie? |
 |---|---|---|---|
-| `KARTA_PROJEKTU.md` | `project/faza_1/` | decyzje zespołu | tak |
-| `dvc.yaml` | `project/faza_1/` (nadpisuje wersję startera) | 4 etapy: preprocess → validate → train → evaluate | tak |
+| `KARTA_PROJEKTU.md` | `..` | decyzje zespołu | tak |
+| `dvc.yaml` | `..` (nadpisuje wersję startera) | 4 etapy: preprocess → validate → train → evaluate | tak |
 | `params.yaml` | starter kit | parametry splitu i modelu | tak |
-| `scripts/inspect_dataset.py` | `project/faza_1/scripts/` | szybki raport danych | tak |
-| `scripts/evaluate_model.py` | `project/faza_1/scripts/` | ROC-AUC na teście + bramka jakości | tak |
-| `scripts/check_phase1.py` | `project/faza_1/scripts/` | czy są wszystkie artefakty i czy jest PASS | tak |
-| `tests/model/test_model_quality.py` | `project/faza_1/tests/model/` | test progu jakości modelu | tak |
+| `scripts/inspect_dataset.py` | `..` | szybki raport danych | tak |
+| `scripts/evaluate_model.py` | `..` | ROC-AUC na teście + bramka jakości | tak |
+| `scripts/check_phase1.py` | `..` | czy są wszystkie artefakty i czy jest PASS | tak |
+| `tests/model/test_model_quality.py` | `..` | test progu jakości modelu | tak |
 | `data/raw/customers.parquet` | `generate_data.py` | dane surowe | **nie** — tylko `customers.parquet.dvc` |
 | `data/processed/*.parquet`, `models/churn_model.pkl` | `dvc repro` | dane po podziale, model | **nie** — pilnuje ich `dvc.lock` |
 | `reports/validation.json`, `reports/evaluation_metrics.json` | `dvc repro` | wynik walidacji i ewaluacji | **nie** — są wyjściami DVC (`reports/.gitignore`), ich hash jest w `dvc.lock` |
@@ -132,11 +132,11 @@ Przygotujcie jedno zdanie do każdego punktu — to jest „wynik” bloku:
 
 | Komunikat / objaw | Przyczyna | Naprawa |
 |---|---|---|
-| `cp: cannot stat '/labs-PL/...': No such file or directory` | pusta zmienna `COURSE_REPO` (nowa karta terminala) | `COURSE_REPO=~/mlops/materials-about-MLOps` i powtórzcie `cp` |
+| `cp: cannot stat ... No such file or directory` | pusta zmienna `COURSE_REPO` (nowa karta terminala) | `COURSE_REPO=~/mlops/materials-about-MLOps` i powtórzcie `cp` |
 | `cp: cannot stat ...` mimo ustawionej zmiennej | repo kursu jest w innym miejscu | `ls ~/mlops` i poprawcie ścieżkę w `COURSE_REPO` |
 | `check_phase1.py`: `Missing 10 required deliverable(s)` | uruchomienie poza katalogiem projektu | `cd ~/mlops/projekt-ZESPOL` i ponownie |
 | `check_phase1.py`: `[ ] …` przy 1–2 plikach i `Missing 1 required deliverable(s)` | brak kopii pliku fazy 1 albo nie było `dvc repro` | powtórzcie „Krok 1” z `BLOK_1_projekt.md`, potem `dvc repro` |
-| `dvc dag` pokazuje tylko `preprocess` i `train` | nie skopiowano `dvc.yaml` z fazy 1 | `cp "$COURSE_REPO/project/faza_1/dvc.yaml" dvc.yaml` i `dvc repro` |
+| `dvc dag` pokazuje tylko `preprocess` i `train` | nie skopiowano `dvc.yaml` z fazy 1 | `cp "$COURSE_REPO/project-9-hours/faza_1/dvc.yaml" dvc.yaml` i `dvc repro` |
 | `ERROR: … 'scripts/evaluate_model.py' does not exist` w `dvc repro` | brak skryptu fazy 1 | skopiujcie `evaluate_model.py` i `check_phase1.py` do `scripts/` |
 | `ERROR: file not found` / `pytest` nie znajduje `tests/model` | brak `mkdir -p tests/model` i kopii testu | powtórzcie dwa ostatnie polecenia „Kroku 1” |
 | `dvc add`: `ERROR: output 'data/raw/customers.parquet' does not exist` | brak danych | `python scripts/generate_data.py` |

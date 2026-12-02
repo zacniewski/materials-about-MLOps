@@ -6,7 +6,7 @@ Po tej części zespół ma uzgodnioną kartę projektu, wykonalny zakres fazy 1
 
 ## Jak pracujemy
 
-- **Środowisko:** ta sama VM Ubuntu 24.04 i ten sam venv co na laboratorium (`source ~/mlops/materials-about-MLOps/.venv/bin/activate`). Polecenia, słowniczek i typowe błędy: [`../../labs-PL/BLOK_1_SCIAGA.md`](../../labs-PL/BLOK_1_SCIAGA.md).
+- **Środowisko:** ta sama VM Ubuntu 24.04 i ten sam venv co na laboratorium (`source ~/mlops/materials-about-MLOps/.venv/bin/activate`). Polecenia, słowniczek i typowe błędy: [ściągawka z laboratorium](../../labs-9-hours-PL/BLOK_1_SCIAGA.md).
 - **Ściągawka projektu:** [`BLOK_1_SCIAGA_projekt.md`](BLOK_1_SCIAGA_projekt.md) — role, wzór wypełnionej karty, mapa plików, prawdziwe wyniki każdego polecenia, typowe błędy i 2-minutowe podsumowanie dla prowadzącego.
 - **Projekt = nowa, osobna kopia starter kitu w `~/mlops/projekt-ZESPOL`** (zamieńcie `ZESPOL` na nazwę zespołu, bez spacji i polskich znaków). Nie pracujcie w kopii z laboratorium (`~/mlops/mlops-project`) ani w repozytorium kursu — plik `dvc.yaml` fazy 1 nadpisałby wersję z laboratorium.
 - **Repo prowadzi jedna osoba** (właściciel pipeline'u) na swojej VM; pozostałe osoby czytają wyniki, wypełniają kartę i sprawdzają oczekiwane wyniki w tabeli. Do wspólnego repo na GitHub/GitLab wrzućcie projekt po zajęciach (bez danych i modelu — pilnuje tego `.gitignore`).
@@ -15,7 +15,7 @@ Po tej części zespół ma uzgodnioną kartę projektu, wykonalny zakres fazy 1
 
 ## Wybór danych — ograniczcie ryzyko
 
-- **Ścieżka A (rekomendowana):** syntetyczny churn ze `labs-PL/starter-kit/mlops-project/scripts/generate_data.py`. Działa lokalnie, bez pobierania danych i bez danych osobowych; używajcie go, jeśli chcecie skupić się na MLOps, a nie na walce ze schematem.
+- **Ścieżka A (rekomendowana):** syntetyczny churn ze `../../labs-9-hours-PL`. Działa lokalnie, bez pobierania danych i bez danych osobowych; używajcie go, jeśli chcecie skupić się na MLOps, a nie na walce ze schematem.
 - **Ścieżka B (tylko gotowe dane):** własny zatwierdzony CSV/Parquet z jednoznacznym targetem i znanym kluczem. Wstępną listą kandydatów do późniejszego przygotowania mogą być UCI Bank Marketing (target `y`), UCI Adult/Census Income albo Telco Customer Churn z Kaggle. Przed użyciem sprawdźcie licencję/warunki dostępu; Kaggle może wymagać konta. Nie pobierajcie danych wrażliwych na zajęcia.
 - **Reguła 10 minut:** jeśli własne dane nie dają się otworzyć albo target/zgoda są niejasne, przełączcie się na ścieżkę A i wpiszcie ryzyko jako następne zadanie.
 
@@ -32,7 +32,7 @@ Po tej części zespół ma uzgodnioną kartę projektu, wykonalny zakres fazy 1
 | 90–115 | Odtwórzcie ścieżkę fazy 1. | `dvc repro` — wykonuje preprocess → validate → train → evaluate; rozwiązujcie pierwszy błąd, nie uruchamiajcie kolejnych testów na nieaktualnych artefaktach. Potem `dvc dag`. | `Running stage` dla czterech etapów; DAG zawiera `preprocess`, `validate`, `train` i `evaluate`. Powstają `reports/validation.json` i `reports/evaluation_metrics.json`. |
 | 115–130 | Uruchomcie testy. | `pytest tests/unit tests/data -q`; następnie `pytest tests/model -q`. | Testy przechodzą (`passed`, bez `failed`); test modelu sprawdza próg jakości na odłożonym zbiorze. |
 | 130–145 | Uruchomcie kontrolę kompletności, odczytajcie kryterium jakości i zróbcie commit. | `python scripts/check_phase1.py`; `cat reports/evaluation_metrics.json`; potem `git add .` i `git commit -m "Faza 1: baseline"`. | `PASS`; test ROC-AUC ok. 0,79 (próg 0,70). W commicie są kod, `*.dvc`, `dvc.lock`, karta i `reports/metrics/*.json` — bez danych i modelu (`reports/validation.json` i `evaluation_metrics.json` są wyjściami DVC, ich hash jest w `dvc.lock`). |
-| 145–160 | Jeśli baseline jest gotowy, uruchomcie dwa szybkie runy MLflow; w przeciwnym razie wykorzystajcie czas na naprawę DVC/testów. | Opcjonalnie: lokalny serwer jak w `labs-PL/starter-kit/mlops-project/README.md`, potem `export MLFLOW_TRACKING_URI=http://127.0.0.1:5000` i `python -m scripts.run_experiments --quick`. Nie jest to warunek ukończenia baseline'u. | Gdy wykonano: dwa runy są widoczne w UI; zapisana jest metryka porównania. |
+| 145–160 | Jeśli baseline jest gotowy, uruchomcie dwa szybkie runy MLflow; w przeciwnym razie wykorzystajcie czas na naprawę DVC/testów. | Opcjonalnie: lokalny serwer jak w `../../labs-9-hours-PL`, potem `export MLFLOW_TRACKING_URI=http://127.0.0.1:5000` i `python -m scripts.run_experiments --quick`. Nie jest to warunek ukończenia baseline'u. | Gdy wykonano: dwa runy są widoczne w UI; zapisana jest metryka porównania. |
 | 160–175 | Zapiszcie ograniczenia, wynik baseline'u, najbliższe zadanie i jego właściciela. | Aktualizujcie `KARTA_PROJEKTU.md` oraz README projektu; Git ma zawierać kod, konfigurację i wskaźniki, nie surowe dane/model. | Każdy członek zespołu zna następny krok i ryzyko. |
 | 175–180 | Sprawdźcie kryteria gotowości i zatrzymajcie lokalny serwer MLflow, jeśli był uruchomiony. | `Ctrl+C` w terminalu serwera. | Karta i wynik są zapisane, serwer zatrzymany. |
 
@@ -44,12 +44,12 @@ Wykonuje właściciel pipeline'u w terminalu VM, z aktywnym venv. Zamieńcie `pr
 
 ```bash
 COURSE_REPO=~/mlops/materials-about-MLOps
-cp -r "$COURSE_REPO/labs-PL/starter-kit/mlops-project" ~/mlops/projekt-ZESPOL
+cp -r "$COURSE_REPO/labs-9-hours-PL/starter-kit/mlops-project" ~/mlops/projekt-ZESPOL
 cd ~/mlops/projekt-ZESPOL
 git init
 dvc init
-cp "$COURSE_REPO/project/faza_1/KARTA_PROJEKTU.md" ./KARTA_PROJEKTU.md
-cp "$COURSE_REPO/project/faza_1/scripts/inspect_dataset.py" scripts/
+cp "$COURSE_REPO/project-9-hours/faza_1/KARTA_PROJEKTU.md" ./KARTA_PROJEKTU.md
+cp "$COURSE_REPO/project-9-hours/faza_1/scripts/inspect_dataset.py" scripts/
 python scripts/check_env.py
 ```
 
@@ -61,10 +61,10 @@ W katalogu `~/mlops/projekt-ZESPOL`. Jeśli to nowa karta terminala, najpierw po
 
 ```bash
 COURSE_REPO=~/mlops/materials-about-MLOps
-cp "$COURSE_REPO/project/faza_1/dvc.yaml" dvc.yaml
-cp "$COURSE_REPO/project/faza_1/scripts/evaluate_model.py" "$COURSE_REPO/project/faza_1/scripts/check_phase1.py" scripts/
+cp "$COURSE_REPO/project-9-hours/faza_1/dvc.yaml" dvc.yaml
+cp "$COURSE_REPO/project-9-hours/faza_1/scripts/evaluate_model.py" "$COURSE_REPO/project-9-hours/faza_1/scripts/check_phase1.py" scripts/
 mkdir -p tests/model
-cp "$COURSE_REPO/project/faza_1/tests/model/test_model_quality.py" tests/model/
+cp "$COURSE_REPO/project-9-hours/faza_1/tests/model/test_model_quality.py" tests/model/
 ls data/raw/customers.parquet || python scripts/generate_data.py
 ```
 
@@ -80,7 +80,7 @@ git add .
 git commit -m "Faza 1: baseline"
 ```
 
-**Gdy coś pójdzie nie tak:** najpierw [ściągawka projektu, sekcja 7](BLOK_1_SCIAGA_projekt.md), potem [ściągawka laboratorium, sekcja 5](../../labs-PL/BLOK_1_SCIAGA.md). Najczęstsze przyczyny w projekcie: praca w złym katalogu (`pwd` musi pokazywać `~/mlops/projekt-ZESPOL`), brak `COURSE_REPO` w nowej karcie terminala (`cp` zgłasza `No such file or directory`), brak danych przed `dvc add`. Jeśli `check_phase1.py` zgłasza brakujący plik, uruchomcie ponownie `dvc repro` i sprawdźcie, czy skopiowaliście wszystkie pliki z kroku 1.
+**Gdy coś pójdzie nie tak:** najpierw [ściągawka projektu, sekcja 7](BLOK_1_SCIAGA_projekt.md), potem [ściągawka laboratorium, sekcja 5](../../labs-9-hours-PL/BLOK_1_SCIAGA.md). Najczęstsze przyczyny w projekcie: praca w złym katalogu (`pwd` musi pokazywać `~/mlops/projekt-ZESPOL`), brak `COURSE_REPO` w nowej karcie terminala (`cp` zgłasza `No such file or directory`), brak danych przed `dvc add`. Jeśli `check_phase1.py` zgłasza brakujący plik, uruchomcie ponownie `dvc repro` i sprawdźcie, czy skopiowaliście wszystkie pliki z kroku 1.
 
 ## Adaptacja do własnych danych — ścieżka B
 
@@ -89,7 +89,7 @@ W 3 godziny nie przebudowujcie całego startera. Najpierw wykonajcie inspekcję 
 - `src/data/preprocess.py`: ścieżka/format odczytu, klucz w `drop_duplicates`, reguły czyszczenia i feature engineering, nazwa targetu oraz strategia podziału.
 - `src/data/validation.py` i `scripts/validate_data.py`: kolumny wymagane, klucz, dozwolone wartości targetu, reguły domenowe i progi.
 - `params.yaml` oraz `src/models/train.py`: nazwy cech; trening obecnie czyta target `churn` na stałe.
-- `scripts/evaluate_model.py` i `project/faza_1/dvc.yaml`: target, format/metoda splitu i uzasadniony próg metryki. `evaluate_model.py` przyjmuje `--target`, ale dla innego targetu zmień też komendę etapu `evaluate`.
+- `scripts/evaluate_model.py` i `..`: target, format/metoda splitu i uzasadniony próg metryki. `evaluate_model.py` przyjmuje `--target`, ale dla innego targetu zmień też komendę etapu `evaluate`.
 - Testy `tests/data`, `tests/unit`, `tests/model` i README: zaktualizuj oczekiwany schemat, warunki jakości i instrukcję odtworzenia.
 
 Na tym spotkaniu wystarczy karta mapowania i inspekcja danych. Jeśli nie zdążycie bezpiecznie zmienić kodu i testów, zachowajcie demo churn jako baseline, a adaptację potraktujcie jako zadanie na następny etap. Krok po kroku (z kolejnością zmian i kontrolą po każdym kroku) opisuje [`ADAPTACJA_WLASNYCH_DANYCH.md`](ADAPTACJA_WLASNYCH_DANYCH.md); planujcie na to 2–4 godziny pracy między blokami.

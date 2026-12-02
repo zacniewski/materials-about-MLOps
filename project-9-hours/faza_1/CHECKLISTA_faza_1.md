@@ -7,7 +7,7 @@
 ## Przed kickoffem (praca własna, 20–30 min)
 
 - [ ] Każdy członek zespołu przygotowuje 1 propozycję problemu i źródło danych z licencją / zgodą.
-- [ ] Skopiować starter kit z `labs-PL/starter-kit/mlops-project/` do katalogu repozytorium projektu.
+- [ ] Skopiować starter kit z `../../labs-9-hours-PL` do katalogu repozytorium projektu.
 - [ ] Uruchomić środowisko, wygenerować dane demo i przejść `dvc repro` na starter kicie (dla własnego datasetu — przygotować próbkę i mapowanie kolumn).
 - [ ] Wypełnić wstępnie `KARTA_PROJEKTU.md`; decyzje wymagające danych zostawić jako otwarte, nie zgadywać metryki.
 - [ ] Podzielić role na kickoff: osoba prowadząca repo/pipeline, osoba danych, osoba notująca decyzje; role można zmieniać.
@@ -46,17 +46,17 @@ Z katalogu głównego kopii starter kitu (wymaga skopiowania plików fazy 1 do p
 COURSE_REPO=/ścieżka/do/materials-about-MLOps
 python scripts/generate_data.py
 dvc add data/raw/customers.parquet
-cp "$COURSE_REPO/project/faza_1/dvc.yaml" dvc.yaml
-cp "$COURSE_REPO/project/faza_1/scripts/evaluate_model.py" "$COURSE_REPO/project/faza_1/scripts/check_phase1.py" scripts/
+cp "$COURSE_REPO/project-9-hours/faza_1/dvc.yaml" dvc.yaml
+cp "$COURSE_REPO/project-9-hours/faza_1/scripts/evaluate_model.py" "$COURSE_REPO/project-9-hours/faza_1/scripts/check_phase1.py" scripts/
 mkdir -p tests/model
-cp "$COURSE_REPO/project/faza_1/tests/model/test_model_quality.py" tests/model/
+cp "$COURSE_REPO/project-9-hours/faza_1/tests/model/test_model_quality.py" tests/model/
 dvc repro
 pytest tests/unit tests/data -q
 pytest tests/model -q
 python scripts/check_phase1.py
 ```
 
-Przy projekcie z własnym repozytorium najlepiej skopiować `scripts/evaluate_model.py`, `scripts/check_phase1.py`, `tests/model/test_model_quality.py` oraz `dvc.yaml` z `project/faza_1/` do własnej struktury, a `params.yaml`, preprocess i walidację dostosować do swoich kolumn i metryki. Dla przykładowego zbioru churn próg ROC-AUC jest ustawiony w etapie `evaluate` w `dvc.yaml`; dla innego problemu zmień metrykę i uzasadniony próg **przed** oceną wyniku.
+Przy projekcie z własnym repozytorium najlepiej skopiować `scripts/evaluate_model.py`, `scripts/check_phase1.py`, `tests/model/test_model_quality.py` oraz `dvc.yaml` z `..` do własnej struktury, a `params.yaml`, preprocess i walidację dostosować do swoich kolumn i metryki. Dla przykładowego zbioru churn próg ROC-AUC jest ustawiony w etapie `evaluate` w `dvc.yaml`; dla innego problemu zmień metrykę i uzasadniony próg **przed** oceną wyniku.
 
 ## Poza zakresem fazy 1
 
