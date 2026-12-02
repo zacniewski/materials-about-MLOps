@@ -10,9 +10,11 @@ Repozytorium zawiera kompletne materiały dydaktyczne do przedmiotu **„MLOps i
 materials-about-MLOps/
 ├── lectures-PL/       # 8 wykładów (teoria + diagramy + przykłady)
 ├── lectures-EN/       # 8 lectures – English version
-├── labs-PL/           # 7 laboratoriów (ćwiczenia praktyczne)
+├── labs-9-hours-PL/   # skondensowana ścieżka: 3 bloki po 3 h
+├── labs-15-hours-PL/  # rozszerzona ścieżka: 5 bloków po 3 h
 ├── labs-EN/           # 7 labs – English version
-├── project/           # materiały ścieżki projektowej
+├── project-9-hours/   # projekt realizowany równolegle w 3 blokach
+├── project-15-hours/  # rozszerzony projekt realizowany w 5 blokach
 ├── reports/           # miejsce na raporty/projekty studentów
 ├── SYLLABUS.md        # Program przedmiotu
 ├── requirements.txt   # zależności do ćwiczeń
@@ -42,15 +44,17 @@ materials-about-MLOps/
 
 ### Laboratoria
 
+Materiały są dostępne w dwóch wariantach: **9 h** (3 spotkania po 3 h laboratorium + 3 h projektu) oraz **15 h** (5 spotkań w tym samym układzie). Wybierzcie wariant zgodny z planem zajęć i używajcie jego stron startowych: [ścieżka 9 h — bloki 1–3](labs-9-hours-PL/BLOK_1_00_START.md) · [ścieżka 15 h — blok 1](labs-15-hours-PL/BLOK_1_00_START.md), [blok 2](labs-15-hours-PL/BLOK_2_00_START.md), [blok 3](labs-15-hours-PL/BLOK_3_00_START.md), [blok 4](labs-15-hours-PL/BLOK_4_00_START.md), [blok 5](labs-15-hours-PL/BLOK_5_00_START.md). Pełne opisy laboratoriów są materiałem referencyjnym; checklisty danego `BLOK_*` określają minimum.
+
 | # | Temat | Plik | Poziom |
 |---|-------|------|--------|
-| 1 | Środowisko MLOps i Wersjonowanie Kodu | [lab_01](labs-PL/lab_01_srodowisko_i_git.md) | Podstawowy |
-| 2 | Śledzenie Eksperymentów z MLflow | [lab_02](labs-PL/lab_02_mlflow_tracking.md) | Podstawowy–Średni |
-| 3 | Walidacja Danych i Feature Store | [lab_03](labs-PL/lab_03_walidacja_danych.md) | Średni |
-| 4 | REST API i Serwowanie Modelu ML | [lab_04](labs-PL/lab_04_rest_api_serwowanie.md) | Średni |
-| 5 | Monitoring Modelu i Wykrywanie Dryfu | [lab_05](labs-PL/lab_05_monitoring_dryft.md) | Średni–Zaawansowany |
-| 6 | Budowanie ML Pipeline z Kubeflow Pipelines | [lab_06](labs-PL/lab_06_ml_pipeline_kfp.md) | Zaawansowany |
-| 7 | CI/CD dla ML z GitHub Actions | [lab_07](labs-PL/lab_07_cicd_github_actions.md) | Zaawansowany |
+| 1 | Środowisko MLOps i Wersjonowanie Kodu | [lab_01](labs-15-hours-PL/lab_01_srodowisko_i_git.md) | Podstawowy |
+| 2 | Śledzenie Eksperymentów z MLflow | [lab_02](labs-15-hours-PL/lab_02_mlflow_tracking.md) | Podstawowy–Średni |
+| 3 | Walidacja Danych i Feature Store | [lab_03](labs-15-hours-PL/lab_03_walidacja_danych.md) | Średni |
+| 4 | REST API i Serwowanie Modelu ML | [lab_04](labs-15-hours-PL/lab_04_rest_api_serwowanie.md) | Średni |
+| 5 | Monitoring Modelu i Wykrywanie Dryfu | [lab_05](labs-15-hours-PL/lab_05_monitoring_dryft.md) | Średni–Zaawansowany |
+| 6 | Budowanie ML Pipeline z Kubeflow Pipelines | [lab_06](labs-15-hours-PL/lab_06_ml_pipeline_kfp.md) | Zaawansowany |
+| 7 | CI/CD dla ML z GitHub Actions | [lab_07](labs-15-hours-PL/lab_07_cicd_github_actions.md) | Zaawansowany |
 
 ### English version
 
@@ -72,7 +76,8 @@ Detailed tables of contents: [lectures-EN/README.md](lectures-EN/README.md) · [
 
 | Element | Opis | Plik |
 |---|---|---|
-| Projekt końcowy | Kompletny system MLOps realizowany od początku semestru równolegle z Lab 1–7 | [project_guide](project/projekt_koncowy.md) |
+| Projekt końcowy — 9 h | Skondensowany projekt realizowany równolegle z trzema blokami | [project_guide](project-9-hours/projekt_koncowy.md) |
+| Projekt końcowy — 15 h | Rozszerzony projekt: pięć faz od baseline'u po KFP/CI | [project_guide](project-15-hours/projekt_koncowy.md) |
 
 ---
 

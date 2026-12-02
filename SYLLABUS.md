@@ -68,6 +68,6 @@ Po ukończeniu kursu student:
 
 - `README.md` — mapa kursu i szybki start,
 - katalog `lectures-PL` — materiały teoretyczne,
-- katalog `labs-PL` — ćwiczenia laboratoryjne,
-- katalog `project/` — materiały ścieżki projektowej,
+- katalog `labs-9-hours-PL` — ćwiczenia laboratoryjne w skondensowanej ścieżce 9-godzinnej,
+- katalog `project-9-hours` — materiały ścieżki projektowej,
 - katalog `reports/` — miejsce na raporty i artefakty projektowe.

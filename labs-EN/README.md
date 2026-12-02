@@ -1,6 +1,6 @@
 # Labs – MLOps and ML Systems Engineering (English)
 
-English version of the course labs (Lab 0 = VM setup, Labs 1–7). Polish version: [labs-PL](../labs-PL/). Back to the [main README](../README.md).
+English version of the course labs (Lab 0 = VM setup, Labs 1–7). Polish version: [labs-PL](../labs-9-hours-PL/). Back to the [main README](../README.md).
 
 ## Table of contents
 
