@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+mlruns/
+mlartifacts/
+mlflow.db
+*.py[cod]
+*.log
+local_outputs/
+pipeline/*.yaml
