@@ -6,7 +6,7 @@ Plan zakłada **120 minut na laboratorium** i gotowy starter kit. Studenci pracu
 
 ## Przed pierwszymi zajęciami (prowadzący / studenci, poza czasem laboratorium)
 
-- [ ] Pobrać repozytorium kursu i skopiować `labs-PL/starter-kit/mlops-project/` do własnego katalogu roboczego / repozytorium.
+- [ ] Pobrać repozytorium kursu i skopiować `` do własnego katalogu roboczego / repozytorium.
 - [ ] Mieć Python 3.10+ (zalecany 3.12), Git i możliwość utworzenia venv; zainstalować `requirements.txt`.
 - [ ] Uruchomić `python scripts/generate_data.py`; upewnić się, że plik `data/raw/customers.parquet` istnieje.
 - [ ] Na początku laboratorium mieć dostęp do README i checklisty; jeśli instalacja nie zdążyła się zakończyć, użyć przygotowanego przez prowadzącego środowiska.

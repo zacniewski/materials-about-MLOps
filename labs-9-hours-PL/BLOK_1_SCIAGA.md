@@ -1,6 +1,6 @@
 # Blok 1 — ściągawka (VM Ubuntu 24.04)
 
-Trzymajcie ten plik otwarty obok terminala. Wszystkie polecenia wykonujecie w VM, w katalogu głównym swojej kopii projektu (`~/mlops/mlops-project` na laboratorium, `~/mlops/projekt-ZESPOL` na projekcie), z aktywnym venv. Na część projektową jest osobna ściąga: [`project/faza_1/BLOK_1_SCIAGA_projekt.md`](../project/faza_1/BLOK_1_SCIAGA_projekt.md).
+Trzymajcie ten plik otwarty obok terminala. Wszystkie polecenia wykonujecie w VM, w katalogu głównym swojej kopii projektu (`~/mlops/mlops-project` na laboratorium, `~/mlops/projekt-ZESPOL` na projekcie), z aktywnym venv. Na część projektową jest osobna ściąga: [`BLOK_1_SCIAGA_projekt.md`](../project-9-hours/faza_1/BLOK_1_SCIAGA_projekt.md).
 
 ## 1. Zanim wpiszecie jakiekolwiek polecenie
 

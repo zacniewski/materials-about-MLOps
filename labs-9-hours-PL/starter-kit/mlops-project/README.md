@@ -17,7 +17,7 @@ dvc add data/raw/customers.parquet
 dvc repro
 ```
 
-Na VM kursu (Ubuntu 24.04) używajcie wspólnego venv z repozytorium kursu (`source ~/mlops/materials-about-MLOps/.venv/bin/activate`) — szczegóły w `labs-PL/BLOK_1_PRZED_ZAJECIAMI.md`. `scripts/check_env.py` sprawdza Pythona, venv, wersje pakietów z `requirements.txt`, Git, DVC i wolny port MLflow; każde `[BŁĄD]` ma podpowiedź naprawy.
+Na VM kursu (Ubuntu 24.04) używajcie wspólnego venv z repozytorium kursu (`source ~/mlops/materials-about-MLOps/.venv/bin/activate`) — szczegóły w `../..`. `scripts/check_env.py` sprawdza Pythona, venv, wersje pakietów z `requirements.txt`, Git, DVC i wolny port MLflow; każde `[BŁĄD]` ma podpowiedź naprawy.
 
 Jeśli Git wymaga konfiguracji autora, ustaw lokalne `user.name` i `user.email`. Dodaj do Git kod, konfigurację, pliki `*.dvc`, `dvc.yaml`, `dvc.lock` i `.gitignore`; nie dodawaj danych ani plików modelu bezpośrednio. DVC przechowuje ich zawartość w cache lokalnym.
 
@@ -32,6 +32,10 @@ Jeśli Git wymaga konfiguracji autora, ustaw lokalne `user.name` i `user.email`.
 | Cechy | `src/features/feature_store.py` | offline feature store Parquet z rejestrem JSON |
 | Sprawdzenie postępu | `scripts/check_progress.py` | lista brakujących artefaktów Labs 1–3 |
 | Kontrola środowiska | `scripts/check_env.py` | gotowość venv, pakietów, Git/DVC i portu MLflow przed zajęciami |
+
+## Dodatki do bloków 2 i 3
+
+Gotowe rozszerzenia API i monitoringu są w [`dodatki/`](../dodatki/README.md). Skopiujcie je do katalogu głównego własnej kopii startera dopiero w odpowiednim bloku; instrukcje podają dokładne komendy. Dodatek bloku 2 zawiera API FastAPI, endpointy `/health`, `/predict`, `/predict/batch` i `/metrics`, testy oraz Dockerfile. Dodatek bloku 3 zawiera PSI/KS, symulację dryfu, kontrolę raportu, workflow CI i lokalny odpowiednik.
 
 ## Laboratorium 1
 

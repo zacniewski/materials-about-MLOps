@@ -1,0 +1,13 @@
+.git
+.dvc/cache
+.venv
+venv
+__pycache__
+*.py[cod]
+*.db
+mlruns
+mlartifacts
+data/raw
+data/processed
+reports
+tests

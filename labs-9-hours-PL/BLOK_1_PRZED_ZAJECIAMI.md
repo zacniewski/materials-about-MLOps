@@ -40,7 +40,7 @@ Zasady:
 - [ ] **4. Kopia starter kitu na laboratorium:**
 
   ```bash
-  cp -r ~/mlops/materials-about-MLOps/labs-PL/starter-kit/mlops-project ~/mlops/mlops-project
+  cp -r ~/mlops/materials-about-MLOps/labs-9-hours-PL/starter-kit/mlops-project ~/mlops/mlops-project
   cd ~/mlops/mlops-project
   ```
 
@@ -66,7 +66,7 @@ Zasady:
   ```
 
   Na zajęciach używacie **dwóch terminali** (serwer MLflow + praca); dzięki temu oba będą miały aktywny venv.
-- [ ] **8. Zespół i pomysł.** Ustalcie skład zespołu projektowego (2–3 osoby) i nazwę katalogu `projekt-ZESPOL`. Przeczytajcie [`../project/faza_1/BLOK_1_projekt.md`](../project/faza_1/BLOK_1_projekt.md) — sekcję „Wybór danych”. Jeśli myślicie o własnych danych (ścieżka B), sprawdźcie wcześniej, że macie plik CSV/Parquet i prawo do jego użycia.
+- [ ] **8. Zespół i pomysł.** Ustalcie skład zespołu projektowego (2–3 osoby) i nazwę katalogu `projekt-ZESPOL`. Przeczytajcie [`BLOK_1_projekt.md`](../project-9-hours/faza_1/BLOK_1_projekt.md) — sekcję „Wybór danych”. Jeśli myślicie o własnych danych (ścieżka B), sprawdźcie wcześniej, że macie plik CSV/Parquet i prawo do jego użycia.
 
 ## Gdy coś nie działa przed zajęciami
 
@@ -85,5 +85,5 @@ Jeśli problem zostaje, wyślijcie prowadzącemu **przed zajęciami** pełny wyn
 ## Co dalej
 
 - Na laboratorium: [`BLOK_1_laboratorium.md`](BLOK_1_laboratorium.md).
-- Na projekt: [`../project/faza_1/BLOK_1_projekt.md`](../project/faza_1/BLOK_1_projekt.md).
+- Na projekt: [`BLOK_1_projekt.md`](../project-9-hours/faza_1/BLOK_1_projekt.md).
 - Ściągawka z komendami, słowniczkiem i typowymi błędami: [`BLOK_1_SCIAGA.md`](BLOK_1_SCIAGA.md).

@@ -1,0 +1,37 @@
+name: MLOps CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install course dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Lint
+        run: ruff check .
+      - name: Generate deterministic data
+        run: python scripts/generate_data.py
+      - name: Reproduce pipeline
+        run: dvc repro
+      - name: Run tests
+        run: pytest -q
+      - name: Check phase 1 quality gate when available
+        run: |
+          if [ -f scripts/check_phase1.py ]; then
+            python scripts/check_phase1.py
+          else
+            echo "Phase 1 project quality gate is not part of this lab copy; DVC and tests passed."
+          fi
+      - name: Check drift detector on unchanged data
+        run: |
+          python scripts/simulate_drift.py --severity none
+          python -m scripts.check_drift --current reports/drift/current_none.parquet --report reports/drift/ci_report.json
