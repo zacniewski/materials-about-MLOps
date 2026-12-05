@@ -3,16 +3,16 @@
 ## Informacje ogólne
 - **Czas:** 2 godziny
 - **Poziom:** Zaawansowany
-- **Wymagania wstępne:** Lab 1–6 ukończone, konto GitHub
+- **Wymagania wstępne:** Lab 1–6 ukończone; konto GitHub nie jest potrzebne, bo workflow sprawdzamy lokalnie
 
 > 🖥️ **Środowisko:** laboratorium jest przygotowane pod maszynę wirtualną Ubuntu 24.04 (Python 3.12, Docker Engine, Git) — instrukcja jej przygotowania: [00_przygotowanie_maszyny_wirtualnej.md](00_przygotowanie_maszyny_wirtualnej.md). Workflow używają tej samej wersji Pythona (3.12) i tych samych zależności (`requirements.txt`) co VM — dzięki temu „u mnie działa” znaczy „działa w CI”.
 
 ## Cele laboratorium
 Po tym laboratorium student:
-- skonfiguruje repozytorium GitHub z branching strategy,
+- przećwiczy lokalną branching strategy i pozna jej odpowiednik w GitHub,
 - zbuduje workflow CI/CD dla projektu ML,
 - zaimplementuje quality gates blokujące wdrożenie słabych modeli,
-- skonfiguruje automatyczne uruchamianie testów przy każdym push.
+- uruchomi testy lokalnie i wyjaśni, kiedy GitHub Actions uruchomiłoby je zdalnie.
 
 ---
 
@@ -45,23 +45,17 @@ flowchart LR
 
 ---
 
-## Część 1: Konfiguracja repozytorium GitHub (20 min)
+## Część 1: Lokalna strategia gałęzi i omówienie GitHub (20 min)
 
-### Krok 1.1: Inicjalizacja repozytorium
+### Krok 1.1: Sprawdzenie lokalnego repozytorium
+
+W tym laboratorium wszystkie zmiany pozostają lokalne. Zwykle repozytorium GitHub tworzy się przez GitHub CLI albo stronę WWW, konfiguruje połączenie zdalne, a następnie publikuje commity; dziś omawiamy ten przepływ, ale nie wykonujemy go.
 
 ```bash
 cd mlops-project
 
-# Upewnij się, że masz zainicjowane repozytorium Git
+# Sprawdź lokalne repozytorium Git (utworzone w Lab 1)
 git status
-
-# Utwórz repozytorium na GitHub (przez GitHub CLI lub ręcznie)
-# gh repo create mlops-churn-prediction --public --source=. --push
-
-# Lub ręcznie:
-git remote add origin https://github.com/TWOJ_LOGIN/mlops-churn-prediction.git
-git branch -M main
-git push -u origin main
 ```
 
 ### Krok 1.2: Branching strategy
@@ -82,7 +76,7 @@ gitGraph
    merge develop id: "Release v1.0"
 ```
 
-Strategia gałęzi:
+Strategia gałęzi (ćwiczymy lokalnie; publikowanie gałęzi i PR omawiamy):
 - `main` – kod produkcyjny, tylko przez PR
 - `develop` – integracja zmian
 - `feature/*` – nowe funkcjonalności
@@ -91,9 +85,9 @@ Strategia gałęzi:
 ```bash
 # Utwórz gałąź develop
 git checkout -b develop
-git push -u origin develop
+git checkout main
 
-# Skonfiguruj ochronę gałęzi main (przez GitHub UI):
+# W GitHubie ochronę gałęzi main można ustawić w UI (omówienie, nie wykonujemy):
 # Settings → Branches → Add rule → main
 # ✅ Require pull request reviews
 # ✅ Require status checks to pass
@@ -815,11 +809,14 @@ Ograniczenia `act`: nie obsługuje w pełni `workflow_run`, `environment` z akce
 
 ### Krok 5.2: Commitowanie i testowanie workflow
 
+Zmiany zatwierdzamy lokalnie, łączymy gałąź funkcjonalną z `develop` i uruchamiamy lokalną kontrolę. W GitHubie analogicznie utworzylibyśmy Pull Request, a workflow uruchomiłby się dla zdarzenia PR; nie publikujemy gałęzi ani nie tworzymy PR na tych zajęciach.
+
 ```bash
 # Utwórz gałąź feature
+git checkout develop
 git checkout -b feature/add-ci-workflow
 
-# Zanim wypchniesz: popraw styl, aby job `lint` nie zablokował reszty CI
+# Przed lokalnym commitem: popraw styl, aby job `lint` nie zablokował reszty CI
 # (kod z wcześniejszych labów może mieć np. nieposortowane importy – I001)
 ruff check --fix src/ tests/ scripts/ pipeline/
 ruff format src/ tests/ scripts/ pipeline/
@@ -828,11 +825,10 @@ ruff format src/ tests/ scripts/ pipeline/
 git add .github/ scripts/evaluate_model.py scripts/run_ci_locally.sh
 git commit -m "feat: add CI/CD workflows and evaluation script"
 
-# Push i utwórz PR
-git push -u origin feature/add-ci-workflow
-
-# Na GitHub: utwórz Pull Request do develop
-# Obserwuj jak uruchamiają się workflow CI
+# Połącz zmiany lokalnie i uruchom CI na tej kopii
+git checkout develop
+git merge --no-ff feature/add-ci-workflow
+./scripts/run_ci_locally.sh
 ```
 
 ---
@@ -882,14 +878,14 @@ concurrency:
 1. Dlaczego Quality Gate powinien być osobnym krokiem, a nie częścią treningu?
 2. Co to jest `environment: production` w GitHub Actions i jak chroni wdrożenie?
 3. Jak `workflow_run` różni się od `on: push` jako trigger?
-4. Dlaczego warto uruchamiać CI lokalnie przed push?
+4. Jakie błędy można wykryć, uruchamiając CI lokalnie przed rozważeniem publikacji zmian?
 5. Co robi `concurrency` w workflow i dlaczego jest przydatne?
 
 ## Podsumowanie
 
 W tym laboratorium:
-- ✅ Skonfigurowałeś branching strategy dla projektu ML (main/develop/feature)
+- ✅ Przećwiczyłeś lokalną branching strategy dla projektu ML (main/develop/feature)
 - ✅ Zbudowałeś workflow CI z lintingiem, testami i walidacją danych
 - ✅ Zaimplementowałeś Quality Gate blokujący słabe modele
 - ✅ Zbudowałeś workflow CD z smoke testami i powiadomieniami
-- ✅ Uruchomiłeś pełne CI lokalnie z `act`
+- ✅ Uruchomiłeś pełne CI lokalnie z `act` lub skryptem projektu i wiesz, co uruchomiłoby GitHub Actions

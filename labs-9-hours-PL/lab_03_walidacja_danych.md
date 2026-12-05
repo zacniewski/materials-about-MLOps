@@ -945,7 +945,7 @@ Porównaj wynik z `scripts/validate_data.py`. Zastanów się: co zyskujemy dzię
 | Feature Store zwraca stare cechy | Brak aktualizacji po zmianie danych | Dodaj timestamp do cech i sprawdzaj aktualność |
 | `dvc repro` nie uruchamia walidacji | Brak zależności w `dvc.yaml` | Upewnij się, że `validate` zależy od `data/processed/train.parquet` |
 | `ModuleNotFoundError: No module named 'src'` | Skrypt/pytest uruchomiony spoza katalogu głównego projektu | Uruchamiaj polecenia z katalogu głównego (tam, gdzie jest `src/`) |
-| `FileNotFoundError: data/processed/train.parquet` | Nie odtworzono pipeline'u z Lab 1 | `dvc repro` (lub `dvc pull`, jeśli dane są w zdalnym storage) |
+| `FileNotFoundError: data/processed/train.parquet` | Nie odtworzono pipeline'u z Lab 1 | Uruchom `dvc repro`; nie pobieramy danych ze zdalnego storage na tych zajęciach. |
 | `ImportError: Unable to find a usable engine ... pyarrow` | Brak `pyarrow` w aktywnym środowisku | Aktywuj właściwe `venv` (`source .venv/bin/activate`) i `pip install -r requirements.txt` |
 | `pip install` kończy się `externally-managed-environment` | Instalacja do systemowego Pythona Ubuntu 24.04 (PEP 668) | Zawsze instaluj pakiety w aktywnym `venv`, nie używaj `sudo pip` |
 | `AttributeError: module 'great_expectations' has no attribute 'from_pandas'` | Kod z tutoriala dla GX 0.x | Użyj API 1.x z Kroku 4.2 |

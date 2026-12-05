@@ -39,7 +39,7 @@ Możecie przepisać, ale **każde pole przeczytajcie i zostawcie tylko to, z czy
 | Metryka pomocnicza | F1 dla klasy 1 (pokazuje problem z progiem 0,5). |
 | Model bazowy | RandomForest z `params.yaml` (`n_estimators=100`, `max_depth=8`). |
 | Warunek jakości danych | Etap `validate` przechodzi (`reports/validation.json`: `"passed": true`). |
-| Warunek powtarzalności | `git clone` → `python scripts/generate_data.py` → `dvc repro` daje ten sam ROC-AUC. |
+| Warunek powtarzalności | Świeża lokalna kopia plików → `python scripts/generate_data.py` → `dvc repro` daje ten sam ROC-AUC. |
 | Największe ryzyko | Niskie F1 przy progu 0,5 → w kolejnej fazie: `class_weight="balanced"` albo dobór progu. |
 
 ## 4. Mapa plików — co skąd się bierze

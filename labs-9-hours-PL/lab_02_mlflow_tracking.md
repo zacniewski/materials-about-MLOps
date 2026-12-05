@@ -654,7 +654,7 @@ python scripts/compare_experiments.py
 | `UserWarning: Hint: Inferred schema contains integer column(s)` przy `log_model` | Sygnatura wyznaczona z `input_example` z kolumnami `int` | Tylko informacja; w produkcji rzutuj cechy na `float`, jeśli mogą mieć braki |
 | `UndefinedMetricWarning` / `F1 = 0.0` | Model nie przewiduje klasy 1 przy progu 0.5 (niezbalansowane dane) | `zero_division=0`, `class_weight="balanced"` lub zmiana progu |
 | `ModuleNotFoundError: No module named 'src'` | Skrypt uruchomiony spoza katalogu `mlops-project` | Uruchamiaj z katalogu głównego projektu: `python scripts/run_experiments.py` |
-| `FileNotFoundError: data/processed/train.parquet` | Nie uruchomiono pipeline'u z Lab 1 | `dvc repro` (lub `dvc pull`) |
+| `FileNotFoundError: data/processed/train.parquet` | Nie uruchomiono pipeline'u z Lab 1 | Uruchom `dvc repro`; nie pobieramy danych ze zdalnego storage na tych zajęciach. |
 | Brak okna z wykresem / błąd `TclError: no display` | Brak środowiska graficznego (SSH) | `matplotlib.use("Agg")` przed importem `pyplot` — wykresy zapisywane są do plików |
 | Eksperymenty nie pojawiają się w UI | Zły `tracking_uri` | Sprawdź `mlflow.get_tracking_uri()` — powinien wskazywać na serwer |
 | `MlflowException: RESOURCE_ALREADY_EXISTS` | Eksperyment o tej nazwie już istnieje | Użyj `mlflow.set_experiment()` zamiast `create_experiment()` |

@@ -11,7 +11,7 @@ Wszystkie polecenia wykonujecie **w terminalu wewnątrz VM** (Ubuntu 24.04, Pyth
 
 ```text
 ~/mlops/
-├── materials-about-MLOps/   # repozytorium kursu (tylko do odczytu + wspólny .venv)
+├── materials-about-MLOps/   # lokalna kopia materiałów kursu (tylko do odczytu + wspólny .venv)
 │   └── .venv/               # jedno środowisko Pythona dla laboratoriów i projektu
 ├── mlops-project/           # kopia starter kitu na LABORATORIUM
 └── projekt-ZESPOL/          # osobna kopia starter kitu na PROJEKT (własne repo zespołu)
@@ -19,7 +19,7 @@ Wszystkie polecenia wykonujecie **w terminalu wewnątrz VM** (Ubuntu 24.04, Pyth
 
 Zasady:
 
-- **Nie pracujcie wewnątrz repozytorium kursu** — tylko kopiujecie z niego pliki. Dzięki temu `git pull` w repozytorium kursu nigdy nie zrobi konfliktu z waszą pracą.
+- **Nie pracujcie wewnątrz kopii materiałów kursu** — tylko kopiujecie z niej pliki. Aktualizacje kursu dostaniecie od prowadzącego jako archiwum lub kopię; nie pobieramy ich poleceniami Git.
 - **Laboratorium i projekt to dwie osobne kopie.** Na projekcie skopiujecie do swojej kopii plik `dvc.yaml` z fazy 1; gdyby to była ta sama kopia, nadpisałby on wersję z laboratorium.
 - **Nie trzymajcie projektów w folderze współdzielonym VirtualBoxa** (`/media/sf_*`) — jest wolny i źle obsługuje symlinki, co psuje `git` i `dvc`. Folder współdzielony służy tylko do wymiany plików.
 
@@ -27,11 +27,10 @@ Zasady:
 
 - [ ] **1. VM działa i ma migawkę.** Jeśli nie macie migawki `01-srodowisko-mlops` z Lab 0, zróbcie ją teraz (VM wyłączona → Migawki → Zrób migawkę). Gdy coś się zepsuje na zajęciach, przywrócenie migawki trwa kilkanaście sekund.
 - [ ] **2. Schowek działa w obie strony** (Urządzenia → Współdzielony schowek → Dwukierunkowy). Będziecie kopiować komendy z materiałów. W terminalu Ubuntu wklejanie to `Ctrl+Shift+V`, a kopiowanie `Ctrl+Shift+C` (samo `Ctrl+C` przerywa program).
-- [ ] **3. Repozytorium kursu jest aktualne, a venv zainstalowany:**
+- [ ] **3. Kopia materiałów kursu pochodzi od prowadzącego, a venv jest zainstalowany:**
 
   ```bash
   cd ~/mlops/materials-about-MLOps
-  git pull
   source .venv/bin/activate
   python -m pip install -r requirements.txt
   ```

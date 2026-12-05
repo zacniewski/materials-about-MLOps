@@ -134,7 +134,7 @@ moj-projekt-mlops/
 ```python
 # Sprawdź czy spełniasz wymagania minimalne
 requirements_minimal = {
-    "dane_wersjonowane_dvc": False,        # dvc add + dvc push
+    "dane_wersjonowane_dvc": False,        # dvc add + lokalny cache DVC (bez zdalnego storage)
     "pipeline_dvc": False,                  # dvc.yaml z min. 2 krokami
     "eksperymenty_mlflow": False,           # min. 3 eksperymenty zalogowane
     "model_w_registry": False,              # model w MLflow Registry
@@ -163,6 +163,8 @@ Utwórz `README.md` dla swojego projektu:
 ```markdown
 # [Nazwa Projektu] – System MLOps
 
+Poniższy badge CI jest przykładem do omówienia; jego aktywne użycie wymaga zdalnego GitHub Actions, którego nie konfigurujemy w tej ścieżce.
+
 [![CI](https://github.com/TWOJ_LOGIN/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/TWOJ_LOGIN/REPO/actions/workflows/ci.yml)
 
 ## Opis projektu
@@ -189,10 +191,11 @@ graph LR
 
 ### Instalacja
 
+Rozpakuj archiwum projektu otrzymane od prowadzącego lub skopiuj projekt z nośnika/folderu współdzielonego. Pracuj w rozpakowanym katalogu; poniższy przykład nie pobiera plików z repozytorium zdalnego.
+
 ```bash
-# Klonowanie repozytorium
-git clone https://github.com/TWOJ_LOGIN/REPO.git
-cd REPO
+# Przejdź do lokalnej kopii projektu
+cd /sciezka/do/rozpakowanego-projektu
 
 # Środowisko wirtualne
 python -m venv venv
@@ -201,8 +204,8 @@ source venv/bin/activate
 # Zależności
 pip install -r requirements.txt
 
-# Dane (przez DVC)
-dvc pull
+# Dane: wygeneruj je lokalnie (albo przygotuj lokalny plik przekazany osobno)
+python scripts/generate_data.py
 ```
 
 ### Uruchomienie pipeline'u

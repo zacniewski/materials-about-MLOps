@@ -10,4 +10,4 @@ Blok 3 zamyka ścieżkę **9 h laboratorium + 9 h projektu**: sprawdzicie dryf d
 | Projekt, cały czas | [`../project-9-hours/faza_3/BLOK_3_SCIAGA_projekt.md`](../project-9-hours/faza_3/BLOK_3_SCIAGA_projekt.md) | Dokładne komendy, oczekiwane wyniki i typowe błędy. |
 | Prezentacja | [`../project-9-hours/faza_3/SZABLON_PREZENTACJI.md`](../project-9-hours/faza_3/SZABLON_PREZENTACJI.md) | Skopiujcie do repo jako `PODSUMOWANIE_PROJEKTU.md` i uzupełnijcie. |
 
-Zasada: lokalny CI to obowiązkowe minimum; push do GitHub Actions jest dodatkiem zależnym od dostępu do repo i Internetu. Przed końcem sprawdźcie gotowość przez [`check_phase3.py`](../project-9-hours/faza_3/scripts/check_phase3.py).
+Zasada: lokalny CI to obowiązkowe minimum. GitHub Actions omawiamy jako przykład tego, co mogłoby się wydarzyć po opublikowaniu zmian; na tych zajęciach nie wysyłamy ich do zdalnego repozytorium. Przed końcem sprawdźcie gotowość przez [`check_phase3.py`](../project-9-hours/faza_3/scripts/check_phase3.py).

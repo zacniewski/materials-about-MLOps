@@ -20,9 +20,9 @@ Pracujcie w `~/mlops/projekt-ZESPOL`, kontynuując fazę 2. Najpierw potwierdźc
 | 95–110 | Przeczytajcie workflow CI i odtwórzcie go lokalnie. | Otwórzcie `.github/workflows/ci.yml`; `bash scripts/ci_local.sh` | Ruff, `dvc repro`, pełne `pytest -q` i no-drift smoke test kończą się sukcesem. |
 | 110–125 | Zbierzcie dowody działania i poprawcie pierwszy błąd, jeśli jest. | `python scripts/check_phase1.py`; `python scripts/check_phase2.py`; `cat reports/drift/none.json` | Bramki wcześniejszych faz i brak dryfu są udokumentowane; nie ukrywajcie niepowodzeń. |
 | 125–140 | Uzupełnijcie podsumowanie zespołu. | Edytujcie `PODSUMOWANIE_PROJEKTU.md` na podstawie wyników, nie domysłów | Prezentacja zawiera problem, dane, metrykę, API, dryf, CI, ograniczenia i następny krok. |
-| 140–155 | Opcjonalnie uruchomcie CI na GitHubie. | Commit workflow i push do repo z dostępem; sprawdźcie zakładkę **Actions** | Run CI jest zielony lub zapisaliście konkretny błąd konfiguracji; GitHub nie blokuje minimum. |
+| 140–155 | Omówcie hipotetyczne uruchomienie CI na GitHubie. | Wskażcie, co uruchomiłoby się po opublikowaniu workflow i zmian oraz gdzie pojawiłby się wynik; nie wysyłajcie zmian do zdalnego repozytorium | Zespół potrafi opisać rolę zakładki **Actions**; minimum potwierdza lokalny CI. |
 | 155–170 | Wykonajcie kontrolę fazy 3 i próbę prezentacji. | `python scripts/check_phase3.py`; 3–5 min wypowiedź, każdy członek mówi przynajmniej raz | `FAZA 3: PASS`; prezentacja jest zwięzła i poparta artefaktami. |
-| 170–180 | Zacommitujcie źródła i przygotujcie przekazanie. | `git status --short`; `git add` kod/workflow/testy/podsumowanie; commit. Zatrzymajcie serwery. | Repo nie zawiera danych, modeli, cache DVC, bazy MLflow, sekretów ani logów. |
+| 170–180 | Zacommitujcie źródła lokalnie i przygotujcie przekazanie. | `git status --short`; `git add` kod/workflow/testy/podsumowanie; commit lokalny. Przygotujcie kopię/archiwum plików źródłowych bez danych i artefaktów; zatrzymajcie serwery. | Lokalna kopia nie zawiera danych, modeli, cache DVC, bazy MLflow, sekretów ani logów. |
 
 ### Krok 1 — pliki fazy 3
 
@@ -48,7 +48,7 @@ Nie ustawiajcie `set -e` przed checkiem severe w tej samej sesji, bo oczekiwany 
 
 - [ ] Wszystkie trzy fazy dają się odtworzyć; testy i kontrolery faz 1–3 przechodzą.
 - [ ] Raport dryfu severe pokazuje wysoką zmianę; raport no-drift przechodzi.
-- [ ] Lokalny CI zakończył się `CI checks passed.`; workflow jest zapisany w repo (zdalne uruchomienie opcjonalne).
+- [ ] Lokalny CI zakończył się `CI checks passed.`; workflow jest zapisany w lokalnej kopii, a jego zdalne uruchomienie zostało omówione.
 - [ ] `PODSUMOWANIE_PROJEKTU.md` opisuje wynik, ograniczenia i następne kroki.
 - [ ] Git nie zawiera danych, modeli, cache, lokalnych logów ani sekretów.
 

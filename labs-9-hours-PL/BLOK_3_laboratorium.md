@@ -19,8 +19,8 @@ Pracujcie w kopii startera z bloków 1–2, w VM Ubuntu 24.04 z aktywnym venv. P
 | 85–90 | Zapiszcie jeden wniosek o dryfie. | Dopiszcie do notatek, co zrobić po alercie (sprawdzić dane, etykiety, jakość modelu; nie trenować automatycznie bez kontroli). | Wniosek opiera się na raporcie, nie tylko na kolorze alertu. |
 | 90–100 | Obejrzyjcie workflow CI. | Otwórzcie `.github/workflows/ci.yml`; wskażcie trigger, kroki, job i warunek zaliczenia | Workflow uruchamia lint, generowanie danych, `dvc repro`, testy i kontrolę dryfu. |
 | 100–125 | Uruchomcie lokalny odpowiednik całej kontroli. | `bash scripts/ci_local.sh` | `ruff`, DVC, testy i kontrola na niezmienionych danych kończą się sukcesem; na końcu `CI checks passed.` |
-| 125–140 | Sprawdźcie zachowanie po błędzie. | Wskażcie, które polecenie ma kod niezerowy dla severe, a które CI uruchamia przy zwykłym push/PR; nie zmieniajcie progu tylko po to, by uzyskać zielony wynik | Zespół potrafi odróżnić celowy FAIL dryfu od błędu testów/builda. |
-| 140–155 | Opcjonalnie opublikujcie workflow. | Jeśli macie skonfigurowane repo GitHub: `git add .github/workflows/ci.yml`; commit i `git push`; sprawdźcie zakładkę **Actions** | Widać run CI dla push/PR; konto i zdalne repo nie są wymagane do zaliczenia minimum. |
+| 125–140 | Sprawdźcie zachowanie po błędzie. | Wskażcie, które polecenie ma kod niezerowy dla severe, i omówcie, kiedy zdalne CI mogłoby się uruchomić; nie zmieniajcie progu tylko po to, by uzyskać zielony wynik | Zespół potrafi odróżnić celowy FAIL dryfu od błędu testów/builda. |
+| 140–155 | Omówcie hipotetyczne uruchomienie workflow. | Wskażcie, co stałoby się po opublikowaniu workflow i zmian na GitHubie oraz gdzie pojawiłby się wynik; niczego nie wysyłajcie do zdalnego repozytorium | Zespół rozumie rolę zakładki **Actions**; workflow sprawdzacie lokalnie. |
 | 155–175 | Przygotujcie prezentację projektu. | Wypełnijcie [`SZABLON_PREZENTACJI.md`](../project-9-hours/faza_3/SZABLON_PREZENTACJI.md) na 3–5 min | Problem, dane, pipeline, wynik API, dryf, CI i ograniczenia są opisane. |
 | 175–180 | Zróbcie końcową kontrolę. | `git status --short`; zatrzymajcie ewentualny Uvicorn/Docker; `python -m scripts.check_drift --help` | Kod i podsumowanie są zapisane; nie commitujecie danych, modeli, logów ani sekretów. |
 
@@ -29,7 +29,7 @@ Pracujcie w kopii startera z bloków 1–2, w VM Ubuntu 24.04 z aktywnym venv. P
 - [ ] Raport `none` przechodzi, a raport `severe` pokazuje `overall_drift: true` i celowo zwraca kod 1.
 - [ ] Testy monitoringu przechodzą; zespół umie wyjaśnić PSI, KS i przyjęty próg.
 - [ ] `bash scripts/ci_local.sh` kończy się komunikatem `CI checks passed.`
-- [ ] Workflow jest w repo jako kod; push/GitHub Actions jest opcjonalny.
+- [ ] Workflow jest w lokalnej kopii repo jako kod; zespół umie opisać, co uruchomiłoby się w GitHub Actions.
 - [ ] Zespół ma krótkie, uczciwe podsumowanie ograniczeń rozwiązania.
 
 ## Gdy coś nie działa
@@ -37,7 +37,7 @@ Pracujcie w kopii startera z bloków 1–2, w VM Ubuntu 24.04 z aktywnym venv. P
 - **Dryf none ma FAIL:** sprawdźcie, czy `train.parquet` i `test.parquet` pochodzą z tego samego `dvc repro`, a nie z różnych wersji; wynik raportu pokaże cechę powodującą gate.
 - **Severe nie zwraca kodu 1:** najpierw sprawdźcie, czy `reports/drift/current_severe.parquet` został wygenerowany z właściwym `--severity severe` oraz czy `check_drift.py` porównuje go z train.
 - **`scipy` lub `ruff` nie znaleziono:** aktywujcie kursowy venv i zainstalujcie `requirements.txt`.
-- **GitHub Actions nie startuje:** zweryfikujcie, czy workflow leży w `.github/workflows/ci.yml`; sprawdźcie konto, remote i uprawnienia. Lokalny CI wystarczy.
+- **Nie można sprawdzić GitHub Actions zdalnie:** zweryfikujcie lokalnie, czy workflow leży w `.github/workflows/ci.yml`; w tym bloku wystarczy lokalny CI, a zdalne uruchomienie omawiamy.
 - **Pipeline CI nie ma `check_phase1.py`:** w kopii laboratoryjnej skrypt może być nieobecny; lokalny i zdalny CI pomijają tę kontrolę warunkowo. W projekcie po fazie 1 powinna być obecna.
 
 ## Materiały szczegółowe

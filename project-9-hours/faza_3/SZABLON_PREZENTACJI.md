@@ -21,7 +21,7 @@ Uzupełnijcie przed końcem bloku 3. Prezentacja trwa 3–5 minut; mówcie o dow
 - Kontrole walidacji danych:
 - API: endpointy, model i sposób smoke testu:
 - Dryf: cecha z największą zmianą, PSI/KS, wynik bramki:
-- CI: lokalny wynik, a jeśli dostępne — run GitHub Actions:
+- CI: lokalny wynik i opis tego, co uruchomiłoby GitHub Actions po opublikowaniu zmian (nie wykonujemy publikacji):
 
 ## Ryzyka i następne kroki
 
@@ -31,6 +31,6 @@ Uzupełnijcie przed końcem bloku 3. Prezentacja trwa 3–5 minut; mówcie o dow
 
 ## Dowody w repo
 
-- Commity / link do repo (bez danych wrażliwych):
+- Lokalne commity / lista plików w przekazanej kopii (bez danych wrażliwych):
 - Wyniki testów / `check_phase1.py` / `check_phase2.py` / `check_phase3.py`:
 - Lokalizacje raportów:

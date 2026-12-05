@@ -17,15 +17,17 @@ Po tym laboratorium student:
 
 ## Git, DVC i `params.yaml` — co to jest i kiedy używać
 
+> ℹ️ **Bez zdalnego repo na zajęciach:** w tym laboratorium wykonujemy wyłącznie operacje lokalne. Wysyłanie i pobieranie zmian lub danych z repozytorium zdalnego omawiamy, ale nie uruchamiamy poleceń Git ani DVC do tego celu.
+
 ### Git
 - **Co to jest:** system kontroli wersji kodu i plików tekstowych.
 - **Po co:** pozwala śledzić historię zmian, pracować zespołowo i bezpiecznie wracać do wcześniejszych wersji.
-- **Jak i kiedy używać:** używaj codziennie podczas pracy nad kodem (`git add`, `git commit`, `git push`), po każdej logicznej porcji zmian.
+- **Jak i kiedy używać:** używaj codziennie podczas pracy nad kodem (`git add`, `git commit`), po każdej logicznej porcji zmian. Wysyłanie zmian do repozytorium zdalnego jest poza zakresem zajęć.
 
 ### DVC
 - **Co to jest:** narzędzie do wersjonowania danych i artefaktów ML, współpracujące z Git.
 - **Po co:** duże pliki danych/modeli nie trafiają bezpośrednio do Git, ale nadal są wersjonowane i odtwarzalne.
-- **Jak i kiedy używać:** używaj przy zmianach danych, modelu i pipeline'u (`dvc add`, `dvc repro`, `dvc push`), szczególnie gdy eksperymenty mają być powtarzalne.
+- **Jak i kiedy używać:** używaj przy zmianach danych, modelu i pipeline'u (`dvc add`, `dvc repro`), szczególnie gdy eksperymenty mają być powtarzalne. Zdalny storage i przesyłanie do niego danych omawiamy bez wykonywania.
 
 ### `params.yaml`
 - **Co to jest:** centralny plik konfiguracji parametrów pipeline'u i modelu (np. `n_estimators`, `test_size`, lista cech).
@@ -34,14 +36,14 @@ Po tym laboratorium student:
 
 ### Jak Git i DVC współpracują
 
-Git przechowuje **mały plik-wskaźnik** (`*.dvc`, `dvc.lock`) zawierający hash MD5 danych. Same dane trafiają do lokalnego cache DVC (`.dvc/cache`), a opcjonalnie do zdalnego storage (`dvc push`). Dzięki temu commit Git jednoznacznie wskazuje, jaka wersja danych i modelu mu odpowiada.
+Git przechowuje **mały plik-wskaźnik** (`*.dvc`, `dvc.lock`) zawierający hash MD5 danych. Same dane trafiają do lokalnego cache DVC (`.dvc/cache`); zdalny storage jest tu tylko omawiany, nie konfigurujemy go ani nie przesyłamy do niego danych. Dzięki temu commit Git jednoznacznie wskazuje, jaka wersja danych i modelu mu odpowiada.
 
 ```mermaid
 flowchart LR
     A[data/raw/customers.parquet] -- dvc add --> B[customers.parquet.dvc<br/>md5 + size]
     A -- kopia/hardlink --> C[(.dvc/cache)]
     B -- git add / commit --> D[(repozytorium Git)]
-    C -- dvc push --> E[(remote: dysk, S3, GDrive)]
+    C -- dane w zdalnym storage (omówienie) --> E[(remote: dysk, S3, GDrive)]
     D -- git checkout --> B
     B -- dvc checkout --> A
 ```
@@ -801,8 +803,7 @@ git commit -m "test: add unit tests for preprocessing"
 | `git diff --staged` | Pokazuje różnice dla zmian dodanych do staging. |
 | `git branch` | Wyświetla listę gałęzi. |
 | `git checkout <branch>` | Przełącza na wskazaną gałąź. |
-| `git pull` | Pobiera i scala zmiany z repozytorium zdalnego. |
-| `git push` | Wysyła lokalne commity do repozytorium zdalnego. |
+| Operacje pobierania i wysyłania zmian (`git pull`, `git push`) | Temat do omówienia; w tym laboratorium nie uruchamiamy tych poleceń. |
 
 ## Ściąga: podstawowe komendy DVC
 
@@ -815,9 +816,7 @@ git commit -m "test: add unit tests for preprocessing"
 | `dvc dag` | Wyświetla graf zależności pipeline'u DVC. |
 | `dvc metrics show` | Pokazuje bieżące metryki zapisane przez pipeline. |
 | `dvc metrics diff` | Porównuje metryki między rewizjami Git. |
-| `dvc remote add -d <nazwa> <url>` | Dodaje i ustawia domyślny zdalny storage danych. |
-| `dvc push` | Wysyła wersjonowane dane do zdalnego storage. |
-| `dvc pull` | Pobiera wersjonowane dane ze zdalnego storage. |
+| Zdalny storage DVC (konfiguracja, wysyłanie i pobieranie danych) | Temat do omówienia; nie konfigurujemy storage ani nie uruchamiamy poleceń transferu. |
 | `dvc checkout` | Odtwarza wersję danych zgodną z aktualnym commitem Git. |
 | `dvc gc` | Usuwa nieużywane dane z lokalnego cache DVC. |
 
@@ -856,7 +855,7 @@ git commit -m "test: add unit tests for preprocessing"
 2. **Dodaj parametr** `min_samples_leaf` do `params.yaml` i użyj go w treningu. Uruchom `dvc repro` i sprawdź, czy metryki się zmieniły.
 3. **Napisz test** sprawdzający, że `income_per_age` jest obliczane poprawnie (wartość = income / age).
 4. **Porównaj metryki** między dwoma wersjami modelu (zmień `n_estimators` i uruchom `dvc repro`, potem `dvc metrics diff`).
-5. **Dodaj zdalne storage DVC** (np. lokalne: `dvc remote add -d myremote /tmp/dvc-storage`) i przetestuj `dvc push` / `dvc pull`.
+5. **Omów zdalne storage DVC:** do czego służy i jak pozwala współdzielić dane między osobami; nie konfiguruj storage ani nie wykonuj przesyłania/pobierania danych.
 
 ## Pytania kontrolne
 

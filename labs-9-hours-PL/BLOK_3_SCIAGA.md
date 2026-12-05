@@ -33,7 +33,7 @@ pytest tests/monitoring -q
 bash scripts/ci_local.sh
 ```
 
-Lokalny skrypt wykonuje lint, generowanie deterministycznych danych, `dvc repro`, testy oraz kontrolę dryfu na próbce bez zmian. W GitHub Actions uruchomi się workflow z `.github/workflows/ci.yml` przy `push` i `pull_request`; do uruchomienia minimum nie jest potrzebne konto GitHub.
+Lokalny skrypt wykonuje lint, generowanie deterministycznych danych, `dvc repro`, testy oraz kontrolę dryfu na próbce bez zmian. Omówcie, że w GitHub Actions workflow z `.github/workflows/ci.yml` mógłby uruchamiać się po opublikowaniu zmian lub utworzeniu Pull Request; nie wykonujemy tych zdalnych kroków na zajęciach.
 
 ## Problemy
 

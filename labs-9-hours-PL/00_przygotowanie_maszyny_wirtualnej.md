@@ -3,7 +3,7 @@
 ## Informacje ogólne
 - **Czas:** 60–90 min (jednorazowo, najlepiej przed pierwszymi zajęciami)
 - **Cel:** jednakowe, odizolowane środowisko dla wszystkich laboratoriów 1–7
-- **Wynik:** maszyna wirtualna Ubuntu 24.04 LTS z Pythonem 3.12, Gitem, DVC, Dockerem, (opcjonalnie) `kind` + `kubectl`, sklonowanym repozytorium i działającym `venv`
+- **Wynik:** maszyna wirtualna Ubuntu 24.04 LTS z Pythonem 3.12, Gitem, DVC, Dockerem, (opcjonalnie) `kind` + `kubectl`, rozpakowaną kopią materiałów kursu i działającym `venv`
 
 ## Dlaczego maszyna wirtualna?
 
@@ -141,11 +141,12 @@ git config --global init.defaultBranch main
 
 > Ubuntu 24.04 blokuje `pip install` do systemowego Pythona (PEP 668, błąd *externally-managed-environment*). **Zawsze używaj `venv`** – nie stosuj `--break-system-packages`.
 
-### Krok 5.2: Repozytorium kursu i środowisko wirtualne
+### Krok 5.2: Kopia materiałów kursu i środowisko wirtualne
+
+> ℹ️ **Bez zdalnego repo na zajęciach:** materiały kursu otrzymasz od prowadzącego jako archiwum ZIP albo kopię na pendrivie/folderze współdzielonym. Rozpakuj lub skopiuj je do `~/mlops/materials-about-MLOps`; sprawdź, czy w tym katalogu znajdują się m.in. `README.md` i `requirements.txt`. Nie pobieramy ani nie wysyłamy zmian poleceniami Git.
 
 ```bash
 mkdir -p ~/mlops && cd ~/mlops
-git clone <URL-repozytorium-kursu> materials-about-MLOps
 cd materials-about-MLOps
 
 python3 -m venv .venv
@@ -257,7 +258,7 @@ Na koniec: wyłącz VM i zrób migawkę **`01-srodowisko-mlops`**.
 | 6 | Pipeline KFP | ✅ | ✅ | opcjonalnie | 8080 |
 | 7 | CI/CD GitHub Actions | ✅ | opcjonalnie (`act`) | – | – |
 
-Dobra praktyka: przed każdym laboratorium `cd ~/mlops/materials-about-MLOps && git pull && source .venv/bin/activate && pip install -r requirements.txt`, a po zajęciach `docker compose down` / `kind delete cluster --name mlops`, żeby zwolnić RAM.
+Dobra praktyka: przed każdym laboratorium sprawdźcie, czy prowadzący przekazał nowszą kopię materiałów. Jeśli tak, zaktualizujcie lokalne pliki z otrzymanego archiwum lub nośnika, a następnie wykonajcie `cd ~/mlops/materials-about-MLOps && source .venv/bin/activate && pip install -r requirements.txt`. Po zajęciach uruchomcie `docker compose down` / `kind delete cluster --name mlops`, żeby zwolnić RAM.
 
 ---
 
@@ -275,7 +276,7 @@ Dobra praktyka: przed każdym laboratorium `cd ~/mlops/materials-about-MLOps && 
 | `kind create cluster` się zawiesza / pody `Pending` | Za mało RAM/CPU | Zwiększ VM do 8 GB / 4 vCPU, zamknij inne kontenery |
 | Brak miejsca na dysku | Obrazy Dockera, cache pip | `docker system prune -a`, `pip cache purge`; powiększ VDI w Menedżerze nośników + `sudo growpart`/`resize2fs` (lub GParted) |
 | Błędy uprawnień w folderze współdzielonym, wolne `git`/`dvc` | `vboxsf` nie wspiera dobrze symlinków i jest wolny | Trzymaj projekt na dysku VM (`~/mlops`), folder współdzielony tylko do wymiany plików |
-| Zły czas w VM → błędy TLS/`git pull` | Rozjechany zegar po wstrzymaniu VM | `sudo timedatectl set-ntp true` |
+| Zły czas w VM → błędy TLS przy instalacji pakietów | Rozjechany zegar po wstrzymaniu VM | `sudo timedatectl set-ntp true` |
 
 ## Pytania kontrolne
 1. Dlaczego API w VM musi nasłuchiwać na `0.0.0.0`, żeby działało przekierowanie portu, a MLflow uruchamiamy na `127.0.0.1` i ewentualnie używamy tunelu SSH?
