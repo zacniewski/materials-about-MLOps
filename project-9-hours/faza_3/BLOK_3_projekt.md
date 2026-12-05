@@ -4,7 +4,7 @@
 
 Zamknąć projekt zespołu prostym monitoringiem dryfu, powtarzalnym CI i krótką prezentacją. Nie budujcie w tym bloku klastra, dashboardu ani automatycznego retrainingu — celem jest pokazać, że zespół potrafi przejść od danych do kontrolowanego, testowanego API.
 
-Pracujcie w `~/mlops/projekt-ZESPOL`, kontynuując fazę 2. Najpierw potwierdźcie `dvc repro` i testy API. Rozszerzenie dryfu porównuje numericzne cechy z `params.yaml`; dla własnego schematu dostosujcie listę i symulację, albo wykorzystajcie dataset demo jako sprawdzony smoke test i jawnie opiszcie zakres adaptacji.
+Pracujcie w `~/mlops/projekt-ZESPOL`, kontynuując fazę 2. Najpierw potwierdźcie `dvc repro` i testy API. Rozszerzenie dryfu porównuje numeryczne cechy z `params.yaml`; dla własnego schematu dostosujcie listę i symulację, albo wykorzystajcie dataset demo jako sprawdzony smoke test i jawnie opiszcie zakres adaptacji.
 
 ## Checklista na 3 godziny
 
@@ -42,7 +42,7 @@ echo "kod wyjścia checkera: $?"
 python -c "import json; assert json.load(open('reports/drift/severe.json'))['overall_drift'] is True; print('Raport severe: PASS')"
 ```
 
-Nie ustawiajcie `set -e` przed checkiem severe w tej samej sesji, bo oczekiwany kod 1 przerwie powłokę. Alternatywnie użyjcie polecenia obsługującego kod z ściągawki.
+Nie ustawiajcie `set -e` przed checkiem severe w tej samej sesji, bo oczekiwany kod 1 przerwie powłokę. Alternatywnie użyjcie polecenia obsługującego kod ze ściągawki.
 
 ## Kryteria ukończenia projektu
 
@@ -55,6 +55,6 @@ Nie ustawiajcie `set -e` przed checkiem severe w tej samej sesji, bo oczekiwany 
 ## Ograniczenia, które trzeba uczciwie nazwać
 
 - PSI/KS wykrywają zmianę rozkładu cech, ale same nie dowodzą spadku jakości predykcji; do concept drift potrzebne są późniejsze etykiety.
-- Próg PSI 0,2 jest dydaktyczny, nie uniwersalny. Uzasadnienie produkcyjne wymaga kontekstu i kosztu błędów.
+- Próg PSI 0,2 jest dydaktyczny, nie jest uniwersalny. Uzasadnienie produkcyjne wymaga kontekstu i kosztu błędów.
 - API demo nie ma uwierzytelniania; dashboard ani wdrożenie do produkcji nie są częścią tej ścieżki.
 - Pełne Lab 6/Kubeflow i rozbudowane pipeline'y CI/CD są poza zakresem 9-godzinnej wersji.
