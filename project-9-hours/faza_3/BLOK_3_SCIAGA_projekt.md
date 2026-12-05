@@ -2,6 +2,8 @@
 
 Plan minutowy znajduje się w [`BLOK_3_projekt.md`](BLOK_3_projekt.md). Wszystkie polecenia uruchamiajcie z katalogu repo zespołu i aktywnym venv.
 
+> **Powiązane laboratoria:** [Lab 5 — monitoring i dryft](../../labs-9-hours-PL/lab_05_monitoring_dryft.md) i [Lab 7 — CI/CD z GitHub Actions](../../labs-9-hours-PL/lab_07_cicd_github_actions.md) — pełne opisy tematów laboratoryjnych. [Lab 6 — Kubeflow](../../labs-9-hours-PL/lab_06_ml_pipeline_kfp.md) jest dodatkiem poza minimum; kolejność pracy określa [`BLOK_3_projekt.md`](BLOK_3_projekt.md).
+
 ## Kontrola i kopiowanie
 
 ```bash

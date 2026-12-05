@@ -1,5 +1,7 @@
 # Blok 1 — projekt (180 min)
 
+> **Powiązane laboratoria:** [Lab 1 — środowisko i Git](../../labs-9-hours-PL/lab_01_srodowisko_i_git.md) i [Lab 2 — śledzenie eksperymentów MLflow](../../labs-9-hours-PL/lab_02_mlflow_tracking.md) — pełne opisy tematów laboratoryjnych; zadania projektowe wykonujcie według tego pliku.
+
 ## Cel
 
 Po tej części zespół ma uzgodnioną kartę projektu, wykonalny zakres fazy 1 oraz odtwarzalny baseline. **Domyślnie wybierzcie ścieżkę A — lokalny, syntetyczny churn ze starter kitu.** Wybierajcie ścieżkę B z własnym zbiorem tylko wtedy, gdy już macie plik CSV/Parquet, prawo do użycia danych i jasny target; w przeciwnym razie nie traćcie spotkania na pobieranie i czyszczenie nieznanych danych.

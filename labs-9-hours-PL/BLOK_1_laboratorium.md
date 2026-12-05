@@ -6,6 +6,8 @@ W pierwszym bloku każdy zespół uruchamia powtarzalny pipeline DVC, sprawdza j
 
 W kursie są trzy spotkania po 6 godzin: **blok 1: Lab 1 + Lab 2**, **blok 2: Lab 3 + Lab 4**, **blok 3: Lab 5 + Lab 7** (Lab 6 jest dodatkiem, jeśli wystarczy czasu). Szczegółowe materiały Lab 1 i Lab 2 pozostają dostępne osobno, ale na pierwsze spotkanie używajcie poniższej checklisty 180-minutowej.
 
+> **Powiązane laboratoria:** [Lab 1 — środowisko i Git](lab_01_srodowisko_i_git.md) i [Lab 2 — śledzenie eksperymentów MLflow](lab_02_mlflow_tracking.md) — pełne opisy tematów; na spotkaniu obowiązuje poniższa checklista.
+
 ## Przed zajęciami
 
 Pracujemy na **maszynie wirtualnej Ubuntu 24.04 w VirtualBoxie** ([Lab 0](00_przygotowanie_maszyny_wirtualnej.md)). Wszystkie polecenia wykonujecie w terminalu VM, a UI MLflow otwieracie w Firefoksie wewnątrz VM.

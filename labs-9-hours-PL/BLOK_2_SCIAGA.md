@@ -2,6 +2,8 @@
 
 Plan czasu jest w [`BLOK_2_laboratorium.md`](BLOK_2_laboratorium.md). Wszystkie komendy uruchamiajcie w katalogu kopii startera z aktywnym venv.
 
+> **Powiązane laboratoria:** [Lab 3 — walidacja danych](lab_03_walidacja_danych.md) i [Lab 4 — REST API i serwowanie](lab_04_rest_api_serwowanie.md) — pełne opisy tematów; kolejność pracy określa plan bloku.
+
 ## Szybkie kontrole
 
 ```bash

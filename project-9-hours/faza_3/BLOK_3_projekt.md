@@ -1,5 +1,7 @@
 # Blok 3 — projekt (180 min)
 
+> **Powiązane laboratoria:** [Lab 5 — monitoring i dryft](../../labs-9-hours-PL/lab_05_monitoring_dryft.md) i [Lab 7 — CI/CD z GitHub Actions](../../labs-9-hours-PL/lab_07_cicd_github_actions.md) zawierają pełne opisy tematów laboratoryjnych. [Lab 6 — Kubeflow](../../labs-9-hours-PL/lab_06_ml_pipeline_kfp.md) jest dodatkiem poza minimum; zadania projektowe wykonujcie według tego pliku.
+
 ## Cel
 
 Zamknąć projekt zespołu prostym monitoringiem dryfu, powtarzalnym CI i krótką prezentacją. Nie budujcie w tym bloku klastra, dashboardu ani automatycznego retrainingu — celem jest pokazać, że zespół potrafi przejść od danych do kontrolowanego, testowanego API.

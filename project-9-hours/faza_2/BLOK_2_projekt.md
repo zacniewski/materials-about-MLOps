@@ -1,5 +1,7 @@
 # Blok 2 — projekt (180 min)
 
+> **Powiązane laboratoria:** [Lab 3 — walidacja danych](../../labs-9-hours-PL/lab_03_walidacja_danych.md) i [Lab 4 — REST API i serwowanie](../../labs-9-hours-PL/lab_04_rest_api_serwowanie.md) — pełne opisy tematów laboratoryjnych; zadania projektowe wykonujcie według tego pliku.
+
 ## Cel
 
 Rozszerzyć baseline zespołu o **jawną walidację danych i lokalne API**, nie rozpoczynając jeszcze monitoringu ani automatycznego wdrażania. Projekt jest kontynuacją repozytorium z fazy 1, nie nową kopią.

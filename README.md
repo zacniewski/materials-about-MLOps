@@ -76,7 +76,7 @@ Detailed tables of contents: [lectures-EN/README.md](lectures-EN/README.md) · [
 
 | Element | Opis | Plik |
 |---|---|---|
-| Projekt końcowy — 9 h | Skondensowany projekt realizowany równolegle z trzema blokami | [project_guide](project-9-hours/projekt_koncowy.md) |
+| Projekt końcowy — 9 h | Skondensowany projekt realizowany równolegle z trzema blokami | [project_guide](project-9-hours/projekt_koncowy_przewodnik.md) |
 | Projekt końcowy — 15 h | Rozszerzony projekt: pięć faz od baseline'u po KFP/CI | [project_guide](project-15-hours/projekt_koncowy.md) |
 
 ---

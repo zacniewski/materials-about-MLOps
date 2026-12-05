@@ -2,6 +2,8 @@
 
 Blok 3 zamyka ścieżkę **9 h laboratorium + 9 h projektu**: sprawdzicie dryf danych, uruchomicie testy CI i przygotujecie krótkie podsumowanie rozwiązania. Lab 6 (Kubeflow) pozostaje poza minimalną ścieżką; przy tych godzinach liczy się odtwarzalny przepływ.
 
+> **Powiązane laboratoria:** [Lab 5 — monitoring i dryft](lab_05_monitoring_dryft.md) i [Lab 7 — CI/CD z GitHub Actions](lab_07_cicd_github_actions.md) zawierają pełne opisy tematów. [Lab 6 — Kubeflow](lab_06_ml_pipeline_kfp.md) jest dodatkiem poza minimum; na spotkaniu korzystajcie z checklisty bloku.
+
 | Kiedy | Plik | Jak użyć |
 |---|---|---|
 | Laboratorium, minuta 0 | [`BLOK_3_laboratorium.md`](BLOK_3_laboratorium.md) | Główny plan 180 min: Lab 5 + Lab 7. |

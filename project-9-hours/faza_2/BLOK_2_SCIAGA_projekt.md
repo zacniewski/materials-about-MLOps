@@ -2,6 +2,8 @@
 
 Plan minutowy jest w [`BLOK_2_projekt.md`](BLOK_2_projekt.md). Wykonujcie te kroki w repo zespołu, nie w repozytorium kursu.
 
+> **Powiązane laboratoria:** [Lab 3 — walidacja danych](../../labs-9-hours-PL/lab_03_walidacja_danych.md) i [Lab 4 — REST API i serwowanie](../../labs-9-hours-PL/lab_04_rest_api_serwowanie.md) — pełne opisy tematów laboratoryjnych; kroki projektu znajdują się w [`BLOK_2_projekt.md`](BLOK_2_projekt.md).
+
 ## Kontrola przed komendami
 
 ```bash

@@ -2,6 +2,8 @@
 
 Blok 2 to **3 h laboratorium i 3 h projektu**. W tym spotkaniu dodacie kontrolę jakości danych do pipeline'u oraz wystawicie model przez lokalne API. Korzystajcie z checklist, nie z pełnych, wielogodzinnych laboratoriów.
 
+> **Powiązane laboratoria:** [Lab 3 — walidacja danych](lab_03_walidacja_danych.md) i [Lab 4 — REST API i serwowanie](lab_04_rest_api_serwowanie.md) zawierają pełne opisy tematów; na spotkaniu korzystajcie z checklisty bloku.
+
 | Kiedy | Plik | Jak użyć |
 |---|---|---|
 | Przed zajęciami | [`BLOK_1_PRZED_ZAJECIAMI.md`](BLOK_1_PRZED_ZAJECIAMI.md) | Potwierdźcie gotowość VM/venv i repozytorium. |

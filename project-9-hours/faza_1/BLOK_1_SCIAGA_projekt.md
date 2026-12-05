@@ -2,6 +2,8 @@
 
 Trzymajcie ten plik otwarty obok terminala podczas 3 godzin projektu. Plan minutowy jest w [`BLOK_1_projekt.md`](BLOK_1_projekt.md), a ogólne podstawy (terminal, Git/DVC, MLflow) w [ściągawce z laboratorium](../../labs-9-hours-PL/BLOK_1_SCIAGA.md). Ta ściąga dotyczy tylko projektu.
 
+> **Powiązane laboratoria:** [Lab 1 — środowisko i Git](../../labs-9-hours-PL/lab_01_srodowisko_i_git.md) i [Lab 2 — śledzenie eksperymentów MLflow](../../labs-9-hours-PL/lab_02_mlflow_tracking.md) — pełne opisy tematów laboratoryjnych; kroki projektu znajdują się w [`BLOK_1_projekt.md`](BLOK_1_projekt.md).
+
 ## 1. Trzy rzeczy do sprawdzenia przed każdym poleceniem
 
 | Sprawdź | Jak | Dobrze, jeśli… |

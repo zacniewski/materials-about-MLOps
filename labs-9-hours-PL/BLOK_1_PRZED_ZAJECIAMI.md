@@ -2,6 +2,8 @@
 
 > **Kolejność czytania materiałów bloku 1:** [`BLOK_1_00_START.md`](BLOK_1_00_START.md).
 
+> **Powiązane laboratoria:** [Lab 1 — środowisko i Git](lab_01_srodowisko_i_git.md) i [Lab 2 — śledzenie eksperymentów MLflow](lab_02_mlflow_tracking.md) — pełne opisy tematów; na spotkaniu korzystajcie z checklisty [`BLOK_1_laboratorium.md`](BLOK_1_laboratorium.md).
+
 **Czas:** ok. 20–30 min, jeśli maszyna wirtualna z [Laboratorium 0](00_przygotowanie_maszyny_wirtualnej.md) jest już gotowa (inaczej doliczcie 60–90 min na Lab 0).
 **Cel:** na zajęciach od pierwszej minuty uruchamiacie pipeline, zamiast instalować pakiety. Każdy problem z instalacją zgłoszony **przed** zajęciami oszczędza 20–40 minut bloku.
 

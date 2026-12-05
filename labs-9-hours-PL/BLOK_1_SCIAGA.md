@@ -2,6 +2,8 @@
 
 Trzymajcie ten plik otwarty obok terminala. Wszystkie polecenia wykonujecie w VM, w katalogu głównym swojej kopii projektu (`~/mlops/mlops-project` na laboratorium, `~/mlops/projekt-ZESPOL` na projekcie), z aktywnym venv. Na część projektową jest osobna ściąga: [`BLOK_1_SCIAGA_projekt.md`](../project-9-hours/faza_1/BLOK_1_SCIAGA_projekt.md).
 
+> **Powiązane laboratoria:** [Lab 1 — środowisko i Git](lab_01_srodowisko_i_git.md) i [Lab 2 — śledzenie eksperymentów MLflow](lab_02_mlflow_tracking.md) — pełne opisy tematów; plan spotkania znajduje się w [`BLOK_1_laboratorium.md`](BLOK_1_laboratorium.md).
+
 ## 1. Zanim wpiszecie jakiekolwiek polecenie
 
 | Sprawdź | Jak | Dobrze, jeśli… |

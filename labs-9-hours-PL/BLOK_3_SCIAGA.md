@@ -2,6 +2,8 @@
 
 Plan znajduje się w [`BLOK_3_laboratorium.md`](BLOK_3_laboratorium.md). Komendy wykonujcie z katalogu głównego kopii startera, z aktywnym venv.
 
+> **Powiązane laboratoria:** [Lab 5 — monitoring i dryft](lab_05_monitoring_dryft.md) i [Lab 7 — CI/CD z GitHub Actions](lab_07_cicd_github_actions.md) — pełne opisy tematów. [Lab 6 — Kubeflow](lab_06_ml_pipeline_kfp.md) jest dodatkiem poza minimum; kolejność pracy określa plan bloku.
+
 ## Kopiowanie i dryf
 
 ```bash
