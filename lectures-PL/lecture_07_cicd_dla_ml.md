@@ -608,6 +608,9 @@ jobs:
     name: Train & Evaluate Model
     runs-on: ubuntu-latest
     needs: validate-data
+    outputs:
+      # wyjście joba (dostępne w innych jobach jako needs.train-and-evaluate.outputs.auc_roc)
+      auc_roc: ${{ steps.evaluate.outputs.auc_roc }}
     
     steps:
       - uses: actions/checkout@v4
@@ -720,7 +723,7 @@ jobs:
   deploy:
     name: Deploy to Production
     runs-on: ubuntu-latest
-    needs: build-docker
+    needs: [build-docker, train-and-evaluate]  # train-and-evaluate – żeby odczytać jego outputs
     environment: production
     
     steps:
@@ -763,13 +766,14 @@ jobs:
 | `steps:` / `uses:` / `run:` | kroki joba: `uses:` uruchamia gotową akcję (np. `actions/checkout@v4`), `run:` – polecenia powłoki |
 | `with:` | parametry przekazywane do akcji (np. `python-version`, `cache: 'pip'`) |
 | `${{ secrets.X }}` | sekret (poufna wartość) zapisany w ustawieniach repozytorium; nie trafia do kodu ani do logów |
-| `id:` + `$GITHUB_OUTPUT` | krok `evaluate` zapisuje `auc_roc` jako wyjście kroku, z którego mogą korzystać kolejne kroki |
+| `id:` + `$GITHUB_OUTPUT` | krok `evaluate` zapisuje `auc_roc` jako wyjście kroku (`steps.evaluate.outputs.auc_roc`), z którego mogą korzystać kolejne kroki **tego samego** joba |
+| `outputs:` (na poziomie joba) | „eksportuje” wyjście kroku poza job: `train-and-evaluate` udostępnia `auc_roc`, a job `deploy` odczytuje je jako `needs.train-and-evaluate.outputs.auc_roc` |
 | `upload-artifact` / `download-artifact` | przekazanie modelu i metryk między jobami (każdy job ma „czystą” maszynę); `retention-days: 30` – jak długo GitHub przechowuje artefakt |
 | `if: github.ref == 'refs/heads/main'` | obraz Docker budujemy tylko na gałęzi `main`, nie dla PR |
 | `environment: production` | środowisko GitHub, dla którego można wymagać ręcznej akceptacji (*required reviewers*) przed wdrożeniem |
 | `--traffic-split '{"new": 10, "current": 90}'` | wdrożenie kanarkowe: nowy model dostaje 10% ruchu |
 
-> ⚠️ Uproszczenie w przykładzie: aby użyć `needs.train-and-evaluate.outputs.auc_roc` w jobie `deploy`, job `train-and-evaluate` musiałby zadeklarować sekcję `outputs:` (np. `auc_roc: ${{ steps.evaluate.outputs.auc_roc }}`), a `deploy` mieć go na liście `needs:`. Bez tego wartość będzie pusta.
+> ⚠️ **Przekazywanie wartości między jobami wymaga dwóch rzeczy:** (1) job źródłowy musi zadeklarować sekcję `outputs:` (samo `$GITHUB_OUTPUT` tworzy tylko wyjście *kroku*), (2) job docelowy musi mieć job źródłowy **bezpośrednio** na liście `needs:` – zależność pośrednia (`deploy → build-docker → test-model → train-and-evaluate`) nie wystarczy. Jeśli któregoś z tych elementów zabraknie, GitHub nie zgłosi błędu, tylko wstawi pusty napis (w powiadomieniu pojawiłoby się „AUC: ”).
 
 ---
 
@@ -1052,7 +1056,9 @@ resource "google_project_iam_member" "ml_pipeline_roles" {
 
 ```makefile
 # Makefile
-.PHONY: setup test train deploy clean
+.PHONY: setup test test-unit test-data test-model lint format validate-data \
+        train train-local evaluate quality-gate build-docker run-local \
+        deploy-staging deploy-prod clean pipeline
 
 # Zmienne
 PYTHON := python3
@@ -1079,6 +1085,13 @@ test-data:
 
 test-model:
 	pytest tests/model/ -v --model-path $(MODEL_PATH)
+
+## Walidacja danych (to samo co job validate-data w GitHub Actions)
+validate-data:
+	$(PYTHON) scripts/validate_data.py \
+		--input $(DATA_PATH)train.parquet \
+		--expectations expectations/train_expectations.json
+	pytest tests/data/ -v
 
 ## Jakość kodu
 lint:
@@ -1123,7 +1136,7 @@ deploy-prod:
 ## Czyszczenie
 clean:
 	find . -type f -name "*.pyc" -delete
-	find . -type d -name "__pycache__" -delete
+	find . -type d -name "__pycache__" -prune -exec rm -rf {} +
 	rm -rf .pytest_cache/ .mypy_cache/ .ruff_cache/
 	rm -rf reports/*.json reports/*.html
 

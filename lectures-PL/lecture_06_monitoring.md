@@ -540,6 +540,8 @@ def send_alert(report: DriftReport):
     print(f"🚨 ALERT: Wykryto drift w cechach: {report.critical_features}")
     # W produkcji: wyślij email, Slack, PagerDuty...
 
+np.random.seed(42)  # powtarzalne wyniki
+
 # Dane referencyjne (z treningu)
 reference = pd.DataFrame({
     'age': np.random.normal(40, 10, 5000),
@@ -551,7 +553,7 @@ reference = pd.DataFrame({
 current = pd.DataFrame({
     'age': np.random.normal(45, 12, 1000),      # drift!
     'income': np.random.normal(50500, 15000, 1000),  # brak dryfu
-    'tenure': np.random.exponential(18, 1000)    # drift!
+    'tenure': np.random.exponential(12, 1000)    # drift! (średni staż 24 → 12 mies.)
 })
 
 monitor = DataDriftMonitor(
@@ -564,20 +566,20 @@ report = monitor.check_drift(current)
 print(report.summary())
 ```
 
-**Przykładowy wynik** (kod nie ustawia ziarna losowania, więc Twoje liczby będą nieco inne):
+**Przykładowy wynik** (`np.random.seed(42)`; różni się tylko znacznik czasu):
 
 ```text
-🚨 ALERT: Wykryto drift w cechach: ['age']
-=== Raport Dryfu [2026-12-11T16:13:48.358176] ===
+🚨 ALERT: Wykryto drift w cechach: ['age', 'tenure']
+=== Raport Dryfu [2026-12-11T18:11:24.566476] ===
 Status: 🔴 DRIFT WYKRYTY
-  ❌ age: PSI=0.2533, severity=high
-  ✅ income: PSI=0.0106, severity=none
-  ✅ tenure: PSI=0.0794, severity=none
+  ❌ age: PSI=0.2507, severity=high
+  ✅ income: PSI=0.0056, severity=none
+  ❌ tenure: PSI=0.408, severity=high
 
-⚠️  Krytyczne cechy: age
+⚠️  Krytyczne cechy: age, tenure
 ```
 
-**Jak czytać wynik:** najpierw wywołał się `alert_callback` (linia 🚨), potem drukujemy raport. Cecha `age` przekroczyła próg (PSI > 0.2), `income` jest stabilna. Ciekawy przypadek to `tenure`: w kodzie opisano ją jako „drift!” (średnia stażu klienta spadła z 24 do 18 miesięcy, czyli o 25%), a PSI = 0.08 nie przekracza nawet progu „medium”. Rozkład wykładniczy ma bardzo długi ogon i duże rozproszenie, więc taka zmiana średniej słabo przesuwa odsetki w decylach. To przypomnienie, że **jedna miara z jednym progiem nie wykryje wszystkiego** – warto dodatkowo śledzić proste statystyki (średnia, mediana, kwantyle) najważniejszych cech.
+**Jak czytać wynik:** najpierw wywołał się `alert_callback` (linia 🚨), potem drukujemy raport. Obie cechy z dryfem przekroczyły próg PSI > 0.2: `age` (średnia 40 → 45, PSI ≈ 0.25) i `tenure` (średni staż 24 → 12 miesięcy, PSI ≈ 0.41). `income` (przesunięcie średniej o 500 przy odchyleniu 15 000) jest stabilna – PSI ≈ 0.006. Ciekawostka: przy łagodniejszej zmianie stażu (24 → 18 miesięcy, czyli o 25%) PSI wychodzi tylko ok. 0.08 i dryf nie zostałby zgłoszony. Rozkład wykładniczy ma długi ogon i duże rozproszenie, więc umiarkowana zmiana średniej słabo przesuwa odsetki w decylach. To przypomnienie, że **jedna miara z jednym progiem nie wykryje wszystkiego** – warto dodatkowo śledzić proste statystyki (średnia, mediana, kwantyle) najważniejszych cech.
 
 ---
 
