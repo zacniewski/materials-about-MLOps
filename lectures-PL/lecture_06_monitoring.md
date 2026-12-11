@@ -11,7 +11,7 @@ Po tym wykładzie student:
 
 ## Skrypty do wykładu
 
-Skrypty demonstracyjne znajdują się w ``. Pełną instrukcję znajdziesz w [``](scripts/README.md).
+Skrypty demonstracyjne znajdują się w `lectures-PL/scripts/lecture_06/`. Pełną instrukcję znajdziesz w [`scripts/README.md`](scripts/README.md).
 
 | Kiedy (sekcja) | Skrypt | Cel demonstracji |
 |---|---|---|
@@ -19,7 +19,60 @@ Skrypty demonstracyjne znajdują się w ``. Pełną instrukcję znajdziesz w [``
 | 1. i 6. Rodzaje dryfu / retraining | `02_concept_drift_stream.py` | data drift vs concept drift na 12-tygodniowym strumieniu, quality gate |
 | 5. Prometheus | `03_prometheus_metrics.py [--serve]` | instrumentacja, format `/metrics`, kwantyle z bucketów histogramu |
 
-**Jak:** z katalogu głównego repozytorium uruchom `python lectures/scripts/lecture_06/<skrypt>`. Skrypt 03 zapisuje wynik do ``.
+**Jak:** z katalogu głównego repozytorium uruchom `python lectures-PL/scripts/lecture_06/<skrypt>`. Skrypt 03 zapisuje pełną ekspozycję metryk do `lectures-PL/scripts/lecture_06/outputs/metrics.txt`.
+
+## Słowniczek pojęć
+
+W MLOps większość terminów funkcjonuje po angielsku – warto znać oba brzmienia. Poniższa tabela zbiera pojęcia używane w tym wykładzie.
+
+| Termin (EN) | Polski odpowiednik | Wyjaśnienie |
+|---|---|---|
+| **Monitoring** | monitorowanie | Ciągłe zbieranie i analiza metryk systemu (technicznych i jakości modelu) po wdrożeniu. |
+| **Model degradation / decay** | degradacja modelu | Stopniowe pogarszanie się jakości predykcji modelu w czasie, bez zmiany jego kodu. |
+| **Data drift / covariate shift** | dryf danych, przesunięcie rozkładu cech | Zmiana rozkładu cech wejściowych `P(X)` względem danych treningowych. |
+| **Concept drift** | dryf koncepcji (pojęcia) | Zmiana zależności między cechami a etykietą `P(Y\|X)` – „te same dane wejściowe oznaczają teraz coś innego”. |
+| **Label / prior shift** | dryf etykiet (rozkładu a priori) | Zmiana rozkładu etykiet `P(Y)`, np. częstości fraudów. |
+| **Prediction drift** | dryf predykcji | Zmiana rozkładu odpowiedzi modelu `P(Ŷ)`; łatwy do policzenia, bo nie wymaga etykiet. |
+| **Upstream / schema drift** | dryf źródeł / zmiana schematu | Zmiana w systemach dostarczających dane (inne jednostki, nowe/usunięte kolumny). |
+| **Training-serving skew** | rozbieżność trening–serwowanie | Różnica w sposobie liczenia cech w treningu i na produkcji (błąd implementacji, nie zmiana świata). |
+| **Reference data** | dane referencyjne | Dane (zwykle treningowe), z którymi porównujemy dane bieżące z produkcji. |
+| **Label delay** | opóźnienie etykiet | Czas między predykcją a poznaniem prawdziwego wyniku (np. 30 dni dla churnu). |
+| **Proxy metric** | metryka zastępcza (pośrednia) | Szybko dostępny sygnał skorelowany z jakością modelu (CTR, reklamacje), gdy brak etykiet. |
+| **Churn** | odejście (rezygnacja) klienta | Zdarzenie, w którym klient przestaje korzystać z usługi – klasyczny problem predykcyjny. |
+| **Latency (p50/p95/p99)** | opóźnienie, czas odpowiedzi (percentyle) | Czas obsługi żądania; p95 = 95% żądań jest obsłużonych szybciej niż ta wartość. |
+| **Throughput / RPS** | przepustowość / żądania na sekundę | Liczba żądań obsłużonych w jednostce czasu (*requests per second*). |
+| **Error rate** | odsetek błędów | Udział żądań zakończonych błędem (np. HTTP 5xx) wśród wszystkich żądań. |
+| **Availability / uptime** | dostępność / czas działania | Procent czasu, w którym serwis działa poprawnie (np. 99.9%). |
+| **SLO / SLA** | cel / umowa poziomu usług | SLO – wewnętrzny cel (np. p95 < 200 ms); SLA – zobowiązanie wobec klienta, często z karami. |
+| **SRE, on-call** | inżynieria niezawodności, dyżur | SRE – praktyka/rola dbająca o niezawodność systemów; on-call – osoba dyżurna reagująca na alerty. |
+| **Golden signals** | „złote sygnały” | Cztery podstawowe metryki serwisu wg Google SRE: latency, traffic, errors, saturation (nasycenie zasobów). |
+| **p-value** | wartość p | Prawdopodobieństwo uzyskania co najmniej tak dużej różnicy, gdyby rozkłady były identyczne (H0). |
+| **Effect size** | wielkość efektu | Miara tego, *jak bardzo* różnią się rozkłady (PSI, JS, Wasserstein), niezależna od liczebności próby. |
+| **KS test** | test Kołmogorowa–Smirnowa | Nieparametryczny test porównujący dystrybuanty dwóch próbek cechy ciągłej. |
+| **PSI** | wskaźnik stabilności populacji | *Population Stability Index* – miara zmiany rozkładu na binach, standard w bankowości. |
+| **KL / JS divergence** | dywergencja Kullbacka–Leiblera / Jensena–Shannona | Miary „odległości” między rozkładami prawdopodobieństwa; JS jest symetryczna i ograniczona. |
+| **Wasserstein distance (EMD)** | odległość Wassersteina (odległość przesunięcia ziemi) | Minimalny „koszt przeniesienia masy” jednego rozkładu w drugi, w jednostkach cechy. |
+| **Bin / bucket** | przedział (koszyk) | Przedział wartości, w którym zliczamy obserwacje (histogram). |
+| **Domain classifier** | klasyfikator domeny | Model uczący się odróżniać dane referencyjne od bieżących; wysokie AUC = dryf. |
+| **Multiple testing / Bonferroni** | wielokrotne testowanie / poprawka Bonferroniego | Przy wielu testach rośnie liczba fałszywych alarmów; poprawka zmniejsza próg α do `α/k`. |
+| **Alert fatigue** | zmęczenie alertami | Sytuacja, w której zbyt wiele (fałszywych) alertów powoduje, że zespół zaczyna je ignorować. |
+| **Runbook** | instrukcja postępowania | Dokument opisujący krok po kroku, co zrobić po otrzymaniu danego alertu. |
+| **Metric types: Counter / Gauge / Histogram / Summary** | licznik / wskaźnik / histogram / podsumowanie | Typy metryk Prometheusa (szczegóły w sekcji 5). |
+| **Scrape** | pobieranie (zeskrobywanie) metryk | Okresowe odpytywanie przez Prometheusa endpointu `/metrics` aplikacji. |
+| **Label cardinality** | kardynalność etykiet | Liczba unikalnych kombinacji etykiet metryki = liczba szeregów czasowych w bazie. |
+| **PromQL** | – | Język zapytań Prometheusa (np. `rate(...)`, `histogram_quantile(...)`). |
+| **TSDB** | baza szeregów czasowych | *Time Series Database* – baza zoptymalizowana pod dane z sygnaturą czasu. |
+| **Retraining** | ponowne trenowanie | Trenowanie modelu na nowszych danych w celu przywrócenia jakości. |
+| **Champion / challenger** | model obecny / pretendent | Champion – model na produkcji; challenger – nowy kandydat, który musi go pokonać. |
+| **Quality gate** | bramka jakości | Zestaw automatycznych warunków, które model musi spełnić, by przejść dalej (np. do wdrożenia). |
+| **Holdout** | zbiór odłożony (wstrzymany) | Dane nieużywane w treningu, przeznaczone do uczciwej ewaluacji. |
+| **Shadow / canary deployment** | wdrożenie cieniowe / kanarkowe | Shadow – nowy model liczy predykcje „w tle” bez wpływu na użytkowników; canary – obsługuje mały % ruchu. |
+| **Rollback** | wycofanie (powrót do poprzedniej wersji) | Przywrócenie poprzedniej, działającej wersji modelu/serwisu. |
+| **Feedback loop** | pętla sprzężenia zwrotnego | Sytuacja, w której decyzje modelu wpływają na dane, na których model będzie później uczony/oceniany. |
+| **Catastrophic forgetting** | katastrofalne zapominanie | Utrata wcześniej nauczonej wiedzy przy uczeniu modelu wyłącznie na nowych danych. |
+| **Data poisoning** | zatruwanie danych | Celowe wprowadzenie złośliwych danych do zbioru treningowego. |
+| **Active learning** | uczenie aktywne | Wybieranie do oznaczenia i treningu przykładów, co do których model jest najmniej pewny. |
+| **Edge case** | przypadek brzegowy | Rzadka, nietypowa sytuacja, w której model często się myli. |
 
 ---
 
@@ -44,10 +97,12 @@ graph TD
 
 | Typ | Definicja | Wykrywanie |
 |-----|-----------|------------|
-| **Data Drift** | P(X) się zmienia | Testy statystyczne na cechach |
-| **Concept Drift** | P(Y\|X) się zmienia | Monitoring metryk modelu |
-| **Label Drift** | P(Y) się zmienia | Monitoring rozkładu etykiet |
-| **Prediction Drift** | P(Ŷ) się zmienia | Monitoring rozkładu predykcji |
+| **Data Drift** (dryf danych) | P(X) się zmienia | Testy statystyczne na cechach |
+| **Concept Drift** (dryf koncepcji) | P(Y\|X) się zmienia | Monitoring metryk modelu |
+| **Label Drift** (dryf etykiet) | P(Y) się zmienia | Monitoring rozkładu etykiet |
+| **Prediction Drift** (dryf predykcji) | P(Ŷ) się zmienia | Monitoring rozkładu predykcji |
+
+> 💡 **Notacja.** `P(X)` – rozkład cech (np. wieku klientów), `P(Y)` – rozkład etykiet (np. jaki odsetek klientów odchodzi), `P(Y|X)` – prawdopodobieństwo warunkowe etykiety przy danych cechach (to właśnie „wiedza”, której uczy się model), `Ŷ` („y z daszkiem”) – predykcja modelu.
 
 ### Formalnie: rozkład łączny i jego rozkłady
 
@@ -102,6 +157,8 @@ graph LR
 
 Im dalej w prawo, tym sygnał jest **pewniejszy**, ale **późniejszy**. Drift cech i predykcji to „wczesne ostrzeżenie", a nie dowód degradacji. Narzędzia typu NannyML próbują estymować jakość bez etykiet (metoda CBPE – *Confidence-Based Performance Estimation*), zakładając dobrą kalibrację modelu i brak concept driftu.
 
+*Proxy* (metryka zastępcza) to wskaźnik dostępny szybko i skorelowany z jakością modelu – np. CTR (*click-through rate*, współczynnik klikalności) dla rekomendacji. *Kalibracja* oznacza, że przewidywane prawdopodobieństwa zgadzają się z rzeczywistymi częstościami (spośród klientów z predykcją 0.8 ok. 80% faktycznie odchodzi). *Chargeback* to obciążenie zwrotne – reklamacja transakcji kartą zgłoszona przez posiadacza karty.
+
 ---
 
 ## 2. Metryki monitoringu
@@ -148,6 +205,8 @@ graph LR
 
 Dolne warstwy są tanie i natychmiastowe, górne – kosztowne i opóźnione, ale to one mówią, czy model **przynosi wartość**.
 
+> 💡 **Jak czytać percentyle latencji?** p50 (mediana) = 50% żądań jest szybszych niż ta wartość, p95 = 95% żądań, p99 = 99%. Średnia ukrywa „ogon” wolnych żądań – jeśli p50 = 20 ms, a p99 = 900 ms, to co setny użytkownik czeka prawie sekundę. Dlatego SLO (*Service Level Objective*, cel poziomu usługi) definiuje się zwykle na p95/p99. *4xx/5xx* to kody błędów HTTP: 4xx – błąd po stronie klienta (np. złe dane wejściowe), 5xx – błąd serwera.
+
 | Warstwa | Przykładowa metryka | Częstotliwość | Typ metryki Prometheus | Kto reaguje |
 |---|---|---|---|---|
 | Infrastruktura | p95 latencji, 5xx | sekundy | Histogram, Counter | SRE / on-call |
@@ -156,7 +215,7 @@ Dolne warstwy są tanie i natychmiastowe, górne – kosztowne i opóźnione, al
 | Jakość | AUC, precision@k | dni–tygodnie | Gauge | Data Scientist |
 | Biznes | koszt fałszywych alarmów | tygodnie | dashboard BI | Product Owner |
 
-> 💡 **Golden signals** (Google SRE): latency, traffic, errors, saturation. Dla ML dodajemy „piąty sygnał": **jakość/rozkład predykcji**.
+> 💡 **Golden signals** („złote sygnały”, Google SRE): latency (opóźnienie), traffic (ruch), errors (błędy), saturation (nasycenie zasobów). Dla ML dodajemy „piąty sygnał": **jakość/rozkład predykcji**.
 
 ---
 
@@ -164,7 +223,9 @@ Dolne warstwy są tanie i natychmiastowe, górne – kosztowne i opóźnione, al
 
 ### Teoria: miary odległości między rozkładami
 
-Niech `p` – rozkład referencyjny (trening), `q` – rozkład bieżący (produkcja). Dla miar binowanych `p_i`, `q_i` to odsetki obserwacji w i-tym binie (biny wyznaczamy **kwantylami referencji**, więc `p_i ≈ 1/n_bins`).
+Niech `p` – rozkład referencyjny (trening), `q` – rozkład bieżący (produkcja). Dla miar binowanych `p_i`, `q_i` to odsetki obserwacji w i-tym binie (przedziale; biny wyznaczamy **kwantylami referencji**, więc `p_i ≈ 1/n_bins`).
+
+Oznaczenia we wzorach: `F_p(x)` – dystrybuanta (CDF, *cumulative distribution function*), czyli odsetek obserwacji ≤ x; `sup` – supremum, tu po prostu „największa wartość”; `σ` – odchylenie standardowe; `O_i`, `E_i` – liczności obserwowane i oczekiwane w kategorii i.
 
 | Miara | Wzór | Zakres | Symetryczna | Uwagi |
 |---|---|---|---|---|
@@ -198,8 +259,8 @@ Demo `01_drift_metrics.py` pokazuje to empirycznie: przesunięcie o 0.5σ (μ +5
          ta sama, nieistotna zmiana 0.05σ          ta sama zmiana – wartość stała
 ```
 
-- **p-value** odpowiada na pytanie „czy rozkłady są *dokładnie* takie same?" – przy dużym ruchu (n = 100 000) odpowiedź prawie zawsze brzmi „nie" (demo: p = 6e-29 dla zmiany o 0.05σ). To źródło **alert fatigue**.
-- **Effect size** (PSI, JS, Wasserstein/σ) odpowiada na pytanie „*jak bardzo* się różnią?" – to powinno sterować alertami.
+- **p-value** (wartość p) odpowiada na pytanie „czy rozkłady są *dokładnie* takie same?" – przy dużym ruchu (n = 100 000) odpowiedź prawie zawsze brzmi „nie" (demo: p = 6e-29 dla zmiany o 0.05σ). To źródło **alert fatigue** (zmęczenia alertami).
+- **Effect size** (wielkość efektu: PSI, JS, Wasserstein/σ) odpowiada na pytanie „*jak bardzo* się różnią?" – to powinno sterować alertami.
 - Przy małych próbkach (n = 200) **wszystkie** miary są zaszumione (PSI ≈ 0.065 bez realnego dryfu) – ustal minimalny rozmiar okna (np. ≥ 1 000 obserwacji / ≥ 50 na bin).
 - Testując 200 cech z `α = 0.05`, średnio **10 fałszywych alarmów** na każde sprawdzenie. Stosuj korektę Bonferroniego (`α/k`) lub Benjamini–Hochberga, albo monitoruj tylko top-k najważniejszych cech.
 
@@ -231,8 +292,52 @@ def domain_classifier_drift(reference: pd.DataFrame, current: pd.DataFrame) -> f
     # Bonus: clf.feature_importances_ wskazuje, KTÓRE cechy najbardziej dryfują
 ```
 
-> ▶️ **Demo na żywo:** `python lectures/scripts/lecture_06/01_drift_metrics.py`  
+**Przykładowy wynik** – dwie cechy `a`, `b` o rozkładzie N(0, 1), n = 3000; w drugim scenariuszu każda cecha osobno ma **ten sam** rozkład, zmienia się tylko korelacja (0 → 0.9):
+
+```python
+rng = np.random.default_rng(42)
+ref      = pd.DataFrame(rng.multivariate_normal([0, 0], [[1, 0], [0, 1]], 3000), columns=["a", "b"])
+cur_same = pd.DataFrame(rng.multivariate_normal([0, 0], [[1, 0], [0, 1]], 3000), columns=["a", "b"])
+cur_corr = pd.DataFrame(rng.multivariate_normal([0, 0], [[1, 0.9], [0.9, 1]], 3000), columns=["a", "b"])
+print(f"Brak dryfu:          AUC = {domain_classifier_drift(ref, cur_same):.3f}")
+print(f"Zmiana korelacji:    AUC = {domain_classifier_drift(ref, cur_corr):.3f}")
+```
+
+```text
+Brak dryfu:          AUC = 0.516
+Zmiana korelacji:    AUC = 0.796
+```
+
+**Jak czytać wynik:** AUC ≈ 0.5 oznacza, że klasyfikator zgaduje – nie potrafi odróżnić produkcji od referencji, więc dryfu brak. AUC ≈ 0.8 przy niezmienionych rozkładach brzegowych pokazuje, że domain classifier wykrywa zmianę **zależności między cechami**, której testy KS/PSI liczone osobno dla każdej cechy by nie zauważyły.
+
+> ▶️ **Demo na żywo:** `python lectures-PL/scripts/lecture_06/01_drift_metrics.py`  
 > Pokaż tabelę rosnącego dryfu, a potem sekcję „pułapka dużych próbek" – zapytaj studentów, którą metrykę podpięliby pod alert.
+
+**Przykładowy wynik:**
+
+```text
+=== Rosnący dryf (n_ref=10 000, n_cur=2 000) ===
+scenariusz                   PSI        KL        JS    Wass/σ      KS D      KS p
+----------------------------------------------------------------------------------
+przesunięcie μ +0.0       0.0035    0.0017    0.0251    0.0248    0.0192  5.66e-01
+przesunięcie μ +1.0       0.0149    0.0074    0.0518    0.1077    0.0428  4.37e-03
+przesunięcie μ +2.5       0.0708    0.0352    0.1125    0.2581    0.1034  5.94e-16
+przesunięcie μ +5.0       0.3096    0.1540    0.2331    0.5664    0.2354  1.50e-81
+przesunięcie μ +10.0      1.0679    0.5153    0.4170    1.0682    0.4161 3.70e-260
+wzrost σ 10→15            0.1956    0.1025    0.1865    0.4006    0.1014  2.34e-15
+
+Interpretacja PSI: <0.1 brak | 0.1–0.2 umiarkowany | >0.2 istotny dryf
+
+=== Pułapka dużych próbek: ta sama mała zmiana (+0.05σ) ===
+scenariusz                   PSI        KL        JS    Wass/σ      KS D      KS p
+----------------------------------------------------------------------------------
+n=200                     0.0654    0.0316    0.1082    0.1257    0.1200  1.12e-01
+n=2000                    0.0163    0.0081    0.0542    0.0572    0.0415  6.38e-02
+n=20000                   0.0030    0.0015    0.0232    0.0488    0.0219  1.40e-04
+n=100000                  0.0031    0.0016    0.0238    0.0551    0.0256  6.39e-29
+```
+
+**Jak czytać wynik:** dane referencyjne to N(50, 10), więc „μ +5.0” to przesunięcie o 0.5σ. W górnej tabeli wszystkie miary rosną razem z dryfem, a PSI ≈ δ² (0.5σ → PSI ≈ 0.31). Zwróć uwagę, że PSI ≈ 2·KL – bo PSI to suma dwóch kierunków dywergencji KL. W dolnej tabeli zmiana jest **zawsze ta sama** (0.05σ, bez znaczenia biznesowego): PSI/JS/Wass/σ stabilizują się na małych wartościach, a p-value KS spada do 6e-29 – przy dużym ruchu test „zawsze” zgłasza dryf. Przy n = 200 PSI = 0.065 to głównie szum losowania.
 
 ### Test Kolmogorova-Smirnova (KS Test)
 
@@ -332,6 +437,15 @@ psi_result = calculate_psi(reference_data, current_data, feature_name="age")
 print(f"KS Test: drift={ks_result['drift_detected']}, severity={ks_result['severity']}")
 print(f"PSI:     drift={psi_result['drift_detected']}, PSI={psi_result['psi_value']}")
 ```
+
+**Przykładowy wynik:**
+
+```text
+KS Test: drift=True, severity=critical
+PSI:     drift=False, PSI=0.1989
+```
+
+**Jak czytać wynik:** obie metody patrzą na te same dane (μ 50→55, σ 10→12), a dają różne werdykty. KS przy n = 2000 i wyraźnej zmianie daje p-value bliskie zera → „critical”. PSI = 0.1989 leży tuż pod progiem 0.2, więc formalnie „brak dryfu” (choć `severity` to już „medium”). Wniosek dydaktyczny: progi są umowne, a sztywne porównanie `> 0.2` sprawia, że minimalna różnica w danych zmienia decyzję – dlatego warto patrzeć na trend PSI w czasie, nie tylko na pojedynczy pomiar.
 
 ### Kompleksowy monitor dryfu
 
@@ -450,6 +564,21 @@ report = monitor.check_drift(current)
 print(report.summary())
 ```
 
+**Przykładowy wynik** (kod nie ustawia ziarna losowania, więc Twoje liczby będą nieco inne):
+
+```text
+🚨 ALERT: Wykryto drift w cechach: ['age']
+=== Raport Dryfu [2026-12-11T16:13:48.358176] ===
+Status: 🔴 DRIFT WYKRYTY
+  ❌ age: PSI=0.2533, severity=high
+  ✅ income: PSI=0.0106, severity=none
+  ✅ tenure: PSI=0.0794, severity=none
+
+⚠️  Krytyczne cechy: age
+```
+
+**Jak czytać wynik:** najpierw wywołał się `alert_callback` (linia 🚨), potem drukujemy raport. Cecha `age` przekroczyła próg (PSI > 0.2), `income` jest stabilna. Ciekawy przypadek to `tenure`: w kodzie opisano ją jako „drift!” (średnia stażu klienta spadła z 24 do 18 miesięcy, czyli o 25%), a PSI = 0.08 nie przekracza nawet progu „medium”. Rozkład wykładniczy ma bardzo długi ogon i duże rozproszenie, więc taka zmiana średniej słabo przesuwa odsetki w decylach. To przypomnienie, że **jedna miara z jednym progiem nie wykryje wszystkiego** – warto dodatkowo śledzić proste statystyki (średnia, mediana, kwantyle) najważniejszych cech.
+
 ---
 
 ## 4. Evidently AI – biblioteka do monitoringu ML
@@ -565,6 +694,45 @@ test_results = tests.as_dict()
 all_passed = all(t['status'] == 'SUCCESS' for t in test_results['tests'])
 print(f"Wszystkie testy: {'✅ PASS' if all_passed else '❌ FAIL'}")
 ```
+
+#### Ten sam raport w nowym API (Evidently ≥ 0.7)
+
+`requirements.txt` kursu dopuszcza `evidently>=0.4,<0.8`, więc świeża instalacja pobierze najnowszą wersję 0.7.x, w której powyższy import `from evidently import ColumnMapping` zgłosi błąd (`ImportError`). Odpowiednik raportu dryfu w nowym API:
+
+```python
+import numpy as np
+import pandas as pd
+from evidently import Report, Dataset, DataDefinition
+from evidently.presets import DataDriftPreset
+
+# reference_data / current_data jak wyżej (wystarczą kolumny z cechami)
+features = ['age', 'income', 'tenure', 'num_products']
+definition = DataDefinition(
+    numerical_columns=['age', 'income', 'tenure'],
+    categorical_columns=['num_products'],
+)
+ref_ds = Dataset.from_pandas(reference_data[features], data_definition=definition)
+cur_ds = Dataset.from_pandas(current_data[features], data_definition=definition)
+
+# Uwaga: run(current, reference) – najpierw dane bieżące!
+snapshot = Report([DataDriftPreset()]).run(cur_ds, ref_ds)
+snapshot.save_html("reports/data_drift_report.html")
+
+for m in snapshot.dict()['metrics']:
+    print(m['metric_name'], '->', m['value'])
+```
+
+**Przykładowy wynik** (Evidently 0.7.23, `np.random.seed(42)`):
+
+```text
+DriftedColumnsCount(drift_share=0.5) -> {'count': 2.0, 'share': 0.5}
+ValueDrift(column=age,method=Wasserstein distance (normed),threshold=0.1) -> 0.5346449378441452
+ValueDrift(column=income,method=Wasserstein distance (normed),threshold=0.1) -> 0.04140154147610059
+ValueDrift(column=tenure,method=Wasserstein distance (normed),threshold=0.1) -> 0.24424348881597202
+ValueDrift(column=num_products,method=Jensen-Shannon distance,threshold=0.1) -> 0.02041754476363527
+```
+
+**Jak czytać wynik:** ponieważ n > 1000, Evidently wybrał automatycznie znormalizowaną odległość Wassersteina dla cech numerycznych i Jensena–Shannona dla kategorycznej (zgodnie z tabelą powyżej). Dryfują `age` (0.53 > 0.1) i `tenure` (0.24 > 0.1) – 2 z 4 kolumn, czyli `share = 0.5`, co osiąga próg `drift_share=0.5`, więc cały zbiór jest uznany za dryfujący. Zauważ, że Wasserstein wykrył zmianę w `tenure`, którą PSI w poprzednim przykładzie przeoczył. Plik HTML zawiera interaktywne histogramy porównujące oba rozkłady.
 
 ---
 
@@ -705,8 +873,38 @@ Przepływ metryk:
  └──────────────┘
 ```
 
-> ▶️ **Demo na żywo:** `python lectures/scripts/lecture_06/03_prometheus_metrics.py`  
+> ▶️ **Demo na żywo:** `python lectures-PL/scripts/lecture_06/03_prometheus_metrics.py`  
 > Pokaż format ekspozycji tekstowej i jak z bucketów histogramu powstaje p95 (interpolacja liniowa jak w `histogram_quantile`). Z `--serve` metryki są dostępne pod `http://localhost:8000/metrics`.
+
+**Przykładowy wynik:**
+
+```text
+=== Fragment /metrics ===
+# TYPE ml_predictions_total counter
+ml_predictions_total{model_version="v2",risk_level="medium"} 792.0
+ml_predictions_total{model_version="v2",risk_level="low"} 1181.0
+ml_predictions_total{model_version="v2",risk_level="high"} 16.0
+# TYPE ml_predictions_created gauge
+# TYPE ml_prediction_errors_total counter
+ml_prediction_errors_total{error_type="ValueError"} 11.0
+# TYPE ml_prediction_errors_created gauge
+# TYPE ml_prediction_latency_seconds histogram
+# TYPE ml_prediction_latency_seconds_created gauge
+# TYPE ml_data_drift_psi gauge
+ml_data_drift_psi{feature_name="age"} 0.04
+ml_data_drift_psi{feature_name="income"} 0.13
+ml_data_drift_psi{feature_name="tenure"} 0.27
+
+=== Latencja z histogramu ===
+  p50 ≈ 21.2 ms
+  p95 ≈ 66.4 ms
+  p99 ≈ 96.3 ms
+
+Alert DataDriftDetected (PSI > 0.2) odpaliłby dla: tenure
+Pełna ekspozycja: .../lectures-PL/scripts/lecture_06/outputs/metrics.txt
+```
+
+**Jak czytać wynik:** to dokładnie ten tekst, który Prometheus pobiera (*scrape*) z endpointu `/metrics`. Linie `# TYPE` deklarują typ metryki, a każda linia z wartością to jeden szereg czasowy: nazwa + etykiety w `{...}` + bieżąca wartość. Liczniki pokazują, że z 2000 żądań 1989 zakończyło się predykcją (większość „low”), a 11 błędem (`ValueError`, ok. 0.55%). Percentyle latencji nie są zapisane wprost – skrypt odtwarza je z liczników w bucketach histogramu tak samo jak `histogram_quantile` w PromQL (dlatego to wartości przybliżone, „≈”). Linie bucketów (`..._bucket{le="0.05"}` itd.) znajdziesz w pełnym pliku `metrics.txt`.
 
 ### Konfiguracja Prometheus
 
@@ -730,6 +928,8 @@ scrape_configs:
       - targets: ['ml-api:8000']
     metrics_path: '/metrics'
 ```
+
+Kluczowe pola: `scrape_interval` – jak często Prometheus pobiera metryki z celów; `evaluation_interval` – jak często przelicza reguły alertów; `rule_files` – pliki z regułami; `alertmanagers` – dokąd wysyłać odpalone alerty (Alertmanager grupuje je, wycisza duplikaty i kieruje do Slacka/PagerDuty); `scrape_configs` – lista *jobów*, czyli grup celów (*targets*, adres `host:port`) do odpytywania.
 
 ### Reguły alertów
 
@@ -788,6 +988,8 @@ groups:
           severity: warning
 ```
 
+> 💡 **Słowniczek PromQL użytego powyżej:** `rate(x[5m])` – średni przyrost licznika na sekundę w oknie 5 minut (zamienia rosnący Counter na „ile na sekundę”); `sum by (le)` – sumuje szeregi, zachowując tylko etykietę `le` (*less or equal*, górna granica bucketu); `histogram_quantile(0.95, ...)` – szacuje 95. percentyl z bucketów histogramu; `stddev_over_time(x[1h])` – odchylenie standardowe wartości z ostatniej godziny; `offset 7d` – ta sama wartość sprzed 7 dni. W regule alertu `for: 5m` oznacza, że warunek musi być spełniony nieprzerwanie przez 5 minut, zanim alert przejdzie ze stanu *pending* (oczekujący) w *firing* (aktywny).
+
 #### Projektowanie alertów – dobre praktyki
 
 - **Alertuj na objawy, nie na przyczyny** – „AUC spadło" / „p95 > SLO" zamiast „CPU 80%".
@@ -842,8 +1044,33 @@ W praktyce łączy się je: **okresowo + awaryjnie na spadek jakości**, a drift
 
 > ⚠️ Holdout do porównania musi pochodzić z **najnowszego okresu** – porównanie na starym zbiorze testowym faworyzuje starego championa i ukrywa concept drift.
 
-> ▶️ **Demo na żywo:** `python lectures/scripts/lecture_06/02_concept_drift_stream.py`  
+> ▶️ **Demo na żywo:** `python lectures-PL/scripts/lecture_06/02_concept_drift_stream.py`  
 > Tygodnie 5–8: alarm DATA_DRIFT, ale AUC bez zmian (retraining zbędny). Tygodnie 9–12: PSI cech ≈ 0, a AUC spada do ~0.52 – wykryje to tylko monitoring jakości. Na końcu quality gate promuje challengera.
+
+**Przykładowy wynik:**
+
+```text
+Baseline AUC (trening): 0.849
+
+tydz. scenariusz      PSI x0  PSI x1   PSI ŷ    AUC  alerty
+    1 stabilnie        0.011   0.017   0.007  0.839  -
+    2 stabilnie        0.016   0.008   0.021  0.828  -
+    3 stabilnie        0.005   0.015   0.005  0.850  -
+    4 stabilnie        0.009   0.011   0.006  0.826  -
+    5 data drift       0.960   0.009   0.633  0.845  DATA_DRIFT, PRED_DRIFT
+    6 data drift       0.929   0.010   0.582  0.832  DATA_DRIFT, PRED_DRIFT
+    7 data drift       1.107   0.007   0.711  0.835  DATA_DRIFT, PRED_DRIFT
+    8 data drift       1.018   0.006   0.695  0.865  DATA_DRIFT, PRED_DRIFT
+    9 concept drift    0.013   0.019   0.010  0.506  PERF_DROP→RETRAIN?
+   10 concept drift    0.007   0.020   0.014  0.523  PERF_DROP→RETRAIN?
+   11 concept drift    0.007   0.022   0.010  0.539  PERF_DROP→RETRAIN?
+   12 concept drift    0.005   0.009   0.005  0.551  PERF_DROP→RETRAIN?
+
+Retraining na świeżych danych (tydzień 13) + quality gate:
+  champion AUC=0.527  challenger AUC=0.772  → PROMUJ challengera
+```
+
+**Jak czytać wynik:** kolumny `PSI x0`, `PSI x1` to dryf dwóch cech, `PSI ŷ` – dryf predykcji, `AUC` – jakość policzona na prawdziwych etykietach danego tygodnia. W tygodniach 5–8 cecha `x0` silnie dryfuje (PSI ≈ 1), predykcje też się przesuwają, ale AUC pozostaje ≈ 0.84 – model nadal dobrze rozróżnia klasy, więc alarm DATA_DRIFT byłby fałszywym powodem do retrainingu. W tygodniach 9–12 sytuacja jest odwrotna: wszystkie PSI ≈ 0 („wszystko wygląda OK”), a AUC spada do ≈ 0.5, czyli poziomu rzutu monetą – to concept drift. Ostatnia linia pokazuje quality gate: challenger wytrenowany na świeżych danych (0.772) wyraźnie bije championa (0.527), więc zostaje promowany.
 
 ```python
 import schedule

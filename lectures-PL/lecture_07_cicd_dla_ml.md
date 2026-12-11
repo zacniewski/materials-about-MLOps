@@ -3,13 +3,13 @@
 ## Cel wykładu
 Po tym wykładzie student:
 - rozumie, czym jest CI/CD w kontekście ML i jak różni się od klasycznego CI/CD,
-- potrafi zbudować pipeline CI/CD dla modelu ML z GitHub Actions,
+- potrafi zbudować pipeline (potok, czyli zautomatyzowany ciąg kroków) CI/CD dla modelu ML z GitHub Actions,
 - zna wzorce testowania kodu ML,
-- rozumie koncepcję GitOps i Infrastructure as Code dla ML.
+- rozumie koncepcję GitOps i Infrastructure as Code (IaC, infrastruktura jako kod) dla ML.
 
 ## Skrypty do wykładu
 
-Skrypty demonstracyjne znajdują się w ``. Pełną instrukcję znajdziesz w [``](scripts/README.md).
+Skrypty demonstracyjne znajdują się w `lectures-PL/scripts/lecture_07/`. Pełną instrukcję znajdziesz w [`scripts/README.md`](scripts/README.md).
 
 | Kiedy (sekcja) | Skrypt | Cel demonstracji |
 |---|---|---|
@@ -17,7 +17,58 @@ Skrypty demonstracyjne znajdują się w ``. Pełną instrukcję znajdziesz w [``
 | 3. / 6. Pipeline CI/CD | `03_ci_pipeline_sim.py [--break-data]` | lokalna symulacja pipeline'u fail-fast ze smoke trainingiem i manifestem artefaktu |
 | 4. Quality Gates | `02_quality_gate.py [--bad]` | bramka champion vs challenger (progi bezwzględne, względne, fairness; kod wyjścia 1) |
 
-**Jak:** z katalogu głównego repozytorium uruchom `python lectures/scripts/lecture_07/<skrypt>`. Artefakty (model, manifest, raport) trafiają do ``.
+**Jak:** z katalogu głównego repozytorium uruchom `python lectures-PL/scripts/lecture_07/<skrypt>`. Artefakty (model, manifest, raport) trafiają do `lectures-PL/scripts/lecture_07/outputs/` (katalog jest ignorowany przez git).
+
+## Słowniczek pojęć
+
+| Termin (EN) | Polski odpowiednik | Wyjaśnienie |
+|---|---|---|
+| CI – Continuous Integration | ciągła integracja | Każda zmiana w repozytorium jest automatycznie budowana i testowana, dzięki czemu błędy wykrywa się w ciągu minut. |
+| CD – Continuous Delivery / Deployment | ciągłe dostarczanie / wdrażanie | Automatyczne przygotowanie (delivery) lub wdrożenie na produkcję (deployment) wersji, która przeszła testy. |
+| CT – Continuous Training | ciągły trening | Automatyczny ponowny trening modelu wyzwalany nowymi danymi, harmonogramem albo wykrytym driftem. |
+| pipeline | potok (przetwarzania) | Ciąg zautomatyzowanych etapów (np. walidacja → trening → ewaluacja → wdrożenie), z których każdy zależy od poprzedniego. |
+| fail-fast | szybkie przerwanie | Zasada, że pipeline zatrzymuje się na pierwszym nieudanym etapie i nie uruchamia kolejnych. |
+| fast / slow lane | szybka / wolna ścieżka | Podział pipeline'u na szybkie sprawdzenia przy każdym PR (minuty) i kosztowny pełny trening (godziny, np. po merge'u). |
+| commit / PR (Pull Request) | zatwierdzenie zmian / prośba o włączenie zmian | Commit to zapisana zmiana w git; PR to propozycja włączenia gałęzi do `main`, na której uruchamia się CI i review. |
+| merge | scalenie | Włączenie zmian z gałęzi (np. z PR) do gałęzi docelowej, np. `main`. |
+| quality gate | bramka jakości | Automatyczny warunek (np. AUC ≥ 0.80), którego niespełnienie blokuje promocję modelu i kończy pipeline błędem. |
+| champion / challenger | model produkcyjny („mistrz”) / kandydat („pretendent”) | Champion to model działający obecnie na produkcji; challenger to nowy model, który musi okazać się co najmniej tak dobry. |
+| unit test | test jednostkowy | Szybki test pojedynczej funkcji lub klasy (np. czyszczenia danych) w izolacji od reszty systemu. |
+| integration test | test integracyjny | Test sprawdzający współpracę kilku komponentów, np. cały pipeline na małej próbce danych lub API z modelem. |
+| smoke test / smoke training | test dymny / trening dymny | Bardzo szybkie sprawdzenie, czy „coś w ogóle działa” (np. endpoint odpowiada, model trenuje się na 10% danych). |
+| E2E (end-to-end) | test od początku do końca | Test całej ścieżki: od wejścia (żądanie) do wyjścia (odpowiedź), tak jak widzi to użytkownik. |
+| contract test | test kontraktowy | Sprawdza format wyjścia (kształt, typ, zakres wartości), a nie konkretne liczby. |
+| behavioral test (INV / DIR / MFT) | test behawioralny (niezmienniczość / kierunkowy / minimalnej funkcjonalności) | Sprawdza zachowanie modelu: brak reakcji na nieistotne zmiany (INV), reakcję w oczekiwanym kierunku (DIR), przewagę nad trywialnym modelem (MFT). |
+| flaky test | niestabilny („migający”) test | Test, który raz przechodzi, a raz nie bez zmiany kodu – zwykle przez brak seedów lub zbyt ciasne progi. |
+| fixture | przygotowany obiekt testowy (fikstura) | Funkcja pytest dostarczająca testom gotowe dane lub obiekty (np. wytrenowany model); `scope` określa, jak często jest tworzona. |
+| marker | znacznik testu | Etykieta pytest (np. `@pytest.mark.slow`) pozwalająca uruchamiać wybrane grupy testów. |
+| seed | ziarno losowości | Liczba inicjująca generator losowy; ten sam seed daje te same wyniki, co jest warunkiem powtarzalnych testów. |
+| linting | statyczna analiza kodu (lintowanie) | Automatyczne wyszukiwanie błędów i problemów stylu bez uruchamiania kodu (np. `ruff`); `mypy` dodatkowo sprawdza typy. |
+| coverage | pokrycie kodu testami | Procent linii kodu wykonanych podczas testów (np. `pytest --cov`). |
+| artifact | artefakt | Plik będący wynikiem pipeline'u: model, raport metryk, obraz Docker; przekazywany między jobami lub przechowywany. |
+| manifest | manifest (metryczka artefaktu) | Plik opisujący pochodzenie artefaktu: hash danych, hash modelu, commit, metryki, data utworzenia. |
+| hash | skrót (odcisk) | Krótki identyfikator wyliczony z zawartości pliku/danych; każda zmiana danych zmienia hash. |
+| Model Registry | rejestr modeli | Centralne repozytorium wersji modeli z metadanymi i etapami (np. Staging, Production). |
+| container registry | rejestr obrazów kontenerów | Serwer przechowujący obrazy Docker (np. `gcr.io`), z którego pobiera je środowisko produkcyjne. |
+| staging | środowisko przedprodukcyjne | Środowisko możliwie podobne do produkcji, w którym sprawdza się model przed udostępnieniem użytkownikom. |
+| canary deployment | wdrożenie kanarkowe | Nowa wersja dostaje najpierw mały procent ruchu (1% → 10% → …), a przy złych metrykach jest automatycznie wycofywana. |
+| shadow deployment | wdrożenie cieniowe (w cieniu) | Nowy model dostaje kopię ruchu produkcyjnego, ale jego odpowiedzi nie trafiają do użytkowników – służą tylko do porównania. |
+| blue-green deployment | wdrożenie niebiesko-zielone | Dwa identyczne środowiska; ruch przełącza się w całości ze starego na nowe i można natychmiast wrócić. |
+| rollback | wycofanie (powrót do poprzedniej wersji) | Przywrócenie poprzedniej, działającej wersji modelu lub aplikacji po wykryciu problemu. |
+| GitHub Actions workflow | przepływ pracy (plik workflow) | Plik YAML w `.github/workflows/` opisujący, kiedy (`on:`) i co (`jobs:`) ma się wykonać. |
+| job | zadanie | Grupa kroków uruchamiana na jednym runnerze; joby mogą zależeć od siebie (`needs:`). |
+| step | krok | Pojedyncza czynność w jobie: gotowa akcja (`uses:`) lub polecenie powłoki (`run:`). |
+| runner | maszyna wykonawcza (runner) | Maszyna (wirtualna lub własna – *self-hosted*), na której wykonywany jest job. |
+| secret | sekret (poufna zmienna) | Zaszyfrowana wartość (hasło, token, klucz) przechowywana w GitHub i wstrzykiwana jako `${{ secrets.NAZWA }}`. |
+| trigger | wyzwalacz | Zdarzenie uruchamiające pipeline: push, PR, harmonogram (`cron`), webhook, uruchomienie ręczne. |
+| drift | dryf (zmiana rozkładu danych) | Zmiana rozkładu danych wejściowych lub zależności cechy–etykieta w czasie, pogarszająca jakość modelu. |
+| training-serving skew | rozjazd między treningiem a serwowaniem | Różnica w przetwarzaniu danych podczas treningu i na produkcji, przez którą model działa gorzej niż w testach. |
+| DVC (Data Version Control) | system wersjonowania danych | Narzędzie wersjonujące duże pliki danych i modele obok gita (w repo trzyma się tylko małe pliki `.dvc`). |
+| CML (Continuous Machine Learning) | – | Narzędzie publikujące raporty metryk i wykresy jako komentarze w PR. |
+| IaC (Infrastructure as Code) | infrastruktura jako kod | Opis infrastruktury (buckety, endpointy, uprawnienia) w plikach wersjonowanych w git, np. Terraform. |
+| GitOps | – | Podejście, w którym repozytorium git jest jedynym źródłem prawdy o stanie produkcji, a narzędzie (Argo CD) synchronizuje z nim klaster. |
+| pre-commit hook | hak uruchamiany przed commitem | Skrypt wykonywany automatycznie przy `git commit` (np. formatowanie, testy), blokujący commit przy błędzie. |
+| exit code | kod wyjścia | Liczba zwracana przez program: 0 = sukces, inna wartość = błąd; CI przerywa job przy kodzie ≠ 0. |
 
 ---
 
@@ -70,8 +121,8 @@ W klasycznym oprogramowaniu zachowanie systemu jest w całości zapisane w **kod
 ```
 
 Konsekwencje praktyczne:
-- **Testy są probabilistyczne.** Nie sprawdzamy `assert f(x) == y`, lecz „AUC ≥ 0.80” albo „predykcje nie zmieniają się po zmianie nieistotnej cechy”. Progi trzeba dobrać z marginesem, inaczej testy będą *flaky*.
-- **Artefakt to nie tylko binarka.** Release = kod + dane (hash/wersja DVC) + model + konfiguracja + środowisko (obraz Docker). Brak któregokolwiek elementu uniemożliwia odtworzenie wyniku.
+- **Testy są probabilistyczne.** Nie sprawdzamy `assert f(x) == y`, lecz „AUC ≥ 0.80” albo „predykcje nie zmieniają się po zmianie nieistotnej cechy”. Progi trzeba dobrać z marginesem, inaczej testy będą *flaky* (niestabilne – raz zielone, raz czerwone).
+- **Artefakt to nie tylko binarka.** Release (wydanie) = kod + dane (hash/wersja DVC) + model + konfiguracja + środowisko (obraz Docker). Brak któregokolwiek elementu uniemożliwia odtworzenie wyniku.
 - **Trening jest drogi.** Nie da się trenować pełnego modelu przy każdym commicie, więc pipeline dzielimy na szybką ścieżkę (minuty) i wolną ścieżkę (godziny, harmonogram/wyzwalacz).
 - **Pojawia się CT – Continuous Training.** Oprócz CI (integracja kodu) i CD (dostarczanie) potrzebujemy automatycznego ponownego treningu wyzwalanego zmianą danych lub driftem.
 
@@ -84,6 +135,8 @@ Konsekwencje praktyczne:
 | **2 – CI/CD pipeline'u** | testowany i wdrażany jest sam pipeline, nie tylko model | ✅ | pipeline + model | ✅ | wiele wdrożeń dziennie, pełna audytowalność |
 
 ### Szybka i wolna ścieżka (fast/slow lane)
+
+> 💡 **Smoke training** (trening „dymny”) to trening na małej próbce danych (1–10%), który w kilka minut sprawdza, czy pipeline w ogóle działa – nie służy do oceny jakości docelowego modelu.
 
 ```mermaid
 flowchart LR
@@ -104,7 +157,7 @@ flowchart LR
 | Cel | feedback dla programisty | kandydat do produkcji |
 | Czas | < 10–15 min | minuty – godziny |
 | Dane | próbka, fixtures, dane syntetyczne | pełny zbiór, wersjonowany (DVC) |
-| Sprzęt | runner CPU | GPU / klaster, self-hosted runner |
+| Sprzęt | runner (maszyna wykonawcza) CPU | GPU / klaster, self-hosted runner (własna maszyna) |
 | Wynik | zielony/czerwony check w PR | zarejestrowany model + raport |
 
 ### Strategie wyzwalania pipeline'u
@@ -114,7 +167,7 @@ flowchart LR
 | Zmiana kodu | `on: push`, `on: pull_request` | zawsze – podstawowe CI |
 | Zmiana danych | `paths: ['data/**.dvc']` | dane wersjonowane w repo (DVC) |
 | Harmonogram | `on: schedule: - cron: '0 3 * * 1'` | dane napływają regularnie, wolny drift |
-| Zdarzenie zewnętrzne | `on: repository_dispatch` (webhook z monitoringu) | retraining po wykryciu driftu |
+| Zdarzenie zewnętrzne | `on: repository_dispatch` (webhook z monitoringu) | retraining (ponowny trening) po wykryciu driftu (dryfu danych) |
 | Ręcznie | `on: workflow_dispatch` z parametrami | eksperymenty, awaryjne retrainingi |
 
 ---
@@ -122,6 +175,8 @@ flowchart LR
 ## 2. Testowanie kodu ML
 
 ### Testy jednostkowe komponentów ML
+
+> 💡 `@pytest.fixture` (fikstura) to funkcja przygotowująca dane lub obiekty dla testów – pytest wywołuje ją automatycznie, gdy test ma parametr o tej samej nazwie. `scope="class"` oznacza, że obiekt (np. wytrenowany model) powstaje raz dla całej klasy testów.
 
 ```python
 # tests/test_preprocessing.py
@@ -305,14 +360,35 @@ class TestModelPerformance:
 |---|---|---|---|
 | **Kontraktowy** | czy wyjście ma dobry format? | `predict_proba` zwraca `(n, 2)`, wartości w [0, 1] | PR |
 | **Determinizm** | czy trening jest powtarzalny? | dwa treningi z tym samym seedem dają te same predykcje | PR |
-| **Overfit na batchu** | czy model w ogóle potrafi się uczyć? | sieć osiąga ~100% accuracy na 32 przykładach | PR |
+| **Overfit na batchu** (przeuczenie na jednej paczce danych) | czy model w ogóle potrafi się uczyć? | sieć osiąga ~100% accuracy na 32 przykładach | PR |
 | **MFT** (Minimum Functionality) | czy model jest lepszy od trywialnego? | AUC modelu > AUC `DummyClassifier` + margines | PR / main |
 | **INV** (invariance) | czy nieistotna zmiana nie zmienia predykcji? | zmiana miasta / imienia nie zmienia scoringu | main |
 | **DIR** (directional) | czy zmiana idzie w oczekiwanym kierunku? | więcej zgłoszeń do supportu → wyższe ryzyko churnu | main |
 | **Regresyjny** | czy znane trudne przypadki dalej działają? | „złoty zbiór” 200 przykładów z incydentów | main |
-| **Wydajnościowy** | czy mieścimy się w SLA? | p95 latencji < 100 ms, rozmiar modelu < 500 MB | main |
+| **Wydajnościowy** | czy mieścimy się w SLA (umowie o poziomie usług)? | p95 latencji < 100 ms, rozmiar modelu < 500 MB | main |
 
-> **▶️ Demo na żywo:** `python lectures/scripts/lecture_07/01_ml_unit_tests.py` – 10 testów pytest pokazujących wszystkie powyższe kategorie (poza wydajnościowymi) na małym modelu churn.
+> **▶️ Demo na żywo:** `python lectures-PL/scripts/lecture_07/01_ml_unit_tests.py` – 10 testów pytest pokazujących wszystkie powyższe kategorie (poza wydajnościowymi) na małym modelu churn.
+
+**Przykładowy wynik:**
+
+```text
+collecting ... collected 10 items
+
+...::test_clean_data_removes_unrealistic_age[-5] PASSED [ 10%]
+...::test_clean_data_removes_unrealistic_age[200] PASSED [ 20%]
+...::test_clean_data_removes_duplicates_and_nans PASSED [ 30%]
+...::test_engineer_features_has_no_side_effects PASSED [ 40%]
+...::test_engineer_features_handles_zero_age PASSED [ 50%]
+...::test_predict_proba_contract PASSED [ 60%]
+...::test_training_is_deterministic PASSED [ 70%]
+...::test_invariance_to_city PASSED [ 80%]
+...::test_directional_support_calls PASSED [ 90%]
+...::test_model_beats_baseline PASSED [100%]
+
+============================== 10 passed in 0.18s ==============================
+```
+
+**Jak czytać wynik:** pytest znalazł 10 testów (`collected 10 items`); `[-5]` i `[200]` to dwa warianty jednego testu sparametryzowanego. Procent w nawiasie to postęp przebiegu, a końcowe `10 passed in 0.18s` mówi, że cały zestaw (od czyszczenia danych, przez kontrakt i determinizm, po INV/DIR i MFT) trwał ułamek sekundy – dlatego takie testy mogą działać przy każdym PR.
 
 Przykład testów behawioralnych (fragment skryptu):
 
@@ -340,10 +416,10 @@ def test_directional_support_calls(model, data):
 ### Dobre praktyki pisania testów ML
 
 - **Ustaw seedy** (`random_state`, `np.random.default_rng(42)`, `torch.manual_seed`) – inaczej testy będą losowo czerwone.
-- **Fixtures o zasięgu `module`/`session`** dla kosztownych obiektów (wytrenowany model, dane) – trenujesz raz na cały plik testów.
+- **Fixtures (fikstury) o zasięgu `module`/`session`** dla kosztownych obiektów (wytrenowany model, dane) – trenujesz raz na cały plik testów.
 - **Tolerancje zamiast równości**: `np.testing.assert_allclose`, `pytest.approx`, progi procentowe.
 - **Małe dane w repo** (`tests/fixtures/*.parquet`, kilkaset wierszy) – testy nie mogą zależeć od produkcyjnej bazy.
-- **Markery** do podziału szybkich i wolnych testów: `@pytest.mark.slow` i w CI `pytest -m "not slow"` w PR, pełny zestaw na `main`.
+- **Markery** (znaczniki testów) do podziału szybkich i wolnych testów: `@pytest.mark.slow` i w CI `pytest -m "not slow"` w PR, pełny zestaw na `main`.
 - **Testuj kontrakty, nie implementację** – test nie powinien pękać po zmianie solvera, tylko po zmianie zachowania.
 
 ```ini
@@ -407,11 +483,32 @@ class TestDataQuality:
             assert not production_data['user_id'].duplicated().any()
 ```
 
+**Przykładowy wynik** (`pytest test_data_quality.py -v`, plik uruchomiony samodzielnie):
+
+```text
+collecting ... collected 6 items
+
+test_data_quality.py::TestDataQuality::test_no_missing_values PASSED     [ 16%]
+test_data_quality.py::TestDataQuality::test_age_in_valid_range PASSED    [ 33%]
+test_data_quality.py::TestDataQuality::test_income_non_negative PASSED   [ 50%]
+test_data_quality.py::TestDataQuality::test_target_binary PASSED         [ 66%]
+test_data_quality.py::TestDataQuality::test_class_balance PASSED         [ 83%]
+test_data_quality.py::TestDataQuality::test_no_duplicate_users PASSED    [100%]
+
+============================== 6 passed in 0.55s ===============================
+```
+
+**Jak czytać wynik:** wszystkie 6 testów przeszło, bo fixture generuje dane z ustalonym seedem (`np.random.seed(42)`) i przycina je do poprawnych zakresów (`clip`). Zwróć uwagę, że `test_no_duplicate_users` przechodzi „za darmo” – w danych nie ma kolumny `user_id`, więc warunek nie jest sprawdzany; w prawdziwym projekcie lepiej, żeby brak wymaganej kolumny powodował błąd.
+
+> 💡 Pierwszy przykład w tej sekcji (`tests/test_preprocessing.py`) importuje moduł `src.preprocessing` z projektu, więc nie uruchomi się bez niego – traktuj go jako wzorzec struktury testów.
+
 ---
 
 ## 3. GitHub Actions dla ML
 
 ### Pełny workflow CI/CD
+
+> 💡 W GitHub Actions **workflow** (przepływ pracy) to plik YAML w `.github/workflows/`. Składa się z **jobów** (zadań), a te z **stepów** (kroków). Każdy job działa na osobnym **runnerze** (maszynie wykonawczej), więc pliki między jobami trzeba przekazywać jako artefakty.
 
 ```yaml
 # .github/workflows/ml_cicd.yml
@@ -654,6 +751,26 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK }}
 ```
 
+**Jak czytać ten plik – kluczowe pola:**
+
+| Pole | Znaczenie w tym workflow |
+|---|---|
+| `on:` | wyzwalacze: `push` na `main`/`develop` (tylko gdy zmienią się pliki z `paths`), `pull_request` do `main` oraz `schedule` – `cron: '0 2 * * 1'` = poniedziałek 2:00 (czas UTC) |
+| `env:` | zmienne dostępne we wszystkich jobach, np. wersja Pythona i adres MLflow pobrany z sekretu |
+| `jobs:` | lista zadań (`test-code`, `validate-data`, …, `deploy`); bez `needs:` joby uruchamiałyby się równolegle |
+| `runs-on:` | typ runnera, tu maszyna wirtualna `ubuntu-latest` udostępniana przez GitHub |
+| `needs:` | zależność między jobami – tworzy łańcuch `test-code → validate-data → train-and-evaluate → test-model → build-docker → deploy`; jeśli job się nie uda, kolejne są pomijane (fail-fast) |
+| `steps:` / `uses:` / `run:` | kroki joba: `uses:` uruchamia gotową akcję (np. `actions/checkout@v4`), `run:` – polecenia powłoki |
+| `with:` | parametry przekazywane do akcji (np. `python-version`, `cache: 'pip'`) |
+| `${{ secrets.X }}` | sekret (poufna wartość) zapisany w ustawieniach repozytorium; nie trafia do kodu ani do logów |
+| `id:` + `$GITHUB_OUTPUT` | krok `evaluate` zapisuje `auc_roc` jako wyjście kroku, z którego mogą korzystać kolejne kroki |
+| `upload-artifact` / `download-artifact` | przekazanie modelu i metryk między jobami (każdy job ma „czystą” maszynę); `retention-days: 30` – jak długo GitHub przechowuje artefakt |
+| `if: github.ref == 'refs/heads/main'` | obraz Docker budujemy tylko na gałęzi `main`, nie dla PR |
+| `environment: production` | środowisko GitHub, dla którego można wymagać ręcznej akceptacji (*required reviewers*) przed wdrożeniem |
+| `--traffic-split '{"new": 10, "current": 90}'` | wdrożenie kanarkowe: nowy model dostaje 10% ruchu |
+
+> ⚠️ Uproszczenie w przykładzie: aby użyć `needs.train-and-evaluate.outputs.auc_roc` w jobie `deploy`, job `train-and-evaluate` musiałby zadeklarować sekcję `outputs:` (np. `auc_roc: ${{ steps.evaluate.outputs.auc_roc }}`), a `deploy` mieć go na liście `needs:`. Bez tego wartość będzie pusta.
+
 ---
 
 ## 4. Quality Gates – bramki jakości
@@ -774,7 +891,36 @@ flowchart TD
     S --> H[human approval\nlub canary]
 ```
 
-> **▶️ Demo na żywo:** `python lectures/scripts/lecture_07/02_quality_gate.py` (kandydat przechodzi) oraz `python lectures/scripts/lecture_07/02_quality_gate.py --bad` (zepsute etykiety – bramka zwraca kod 1 i listę naruszeń, raport w `outputs/quality_gate_report.json`).
+> **▶️ Demo na żywo:** `python lectures-PL/scripts/lecture_07/02_quality_gate.py` (kandydat przechodzi) oraz `python lectures-PL/scripts/lecture_07/02_quality_gate.py --bad` (zepsute etykiety – bramka zwraca kod 1 i listę naruszeń, raport w `lectures-PL/scripts/lecture_07/outputs/quality_gate_report.json`).
+
+**Przykładowy wynik** (bez flag, kod wyjścia 0):
+
+```text
+metryka           champion  challenger
+auc_roc             0.9214      0.9721
+f1_score            0.7994      0.8936
+latency_ms            0.51        2.02
+group_auc_diff      0.0097      0.0193
+
+✅ Quality Gate: PASSED – kandydat może zostać promowany do Staging
+```
+
+**Przykładowy wynik** (`--bad`, kod wyjścia 1):
+
+```text
+metryka           champion  challenger
+auc_roc             0.9214      0.6771
+f1_score            0.7994      0.1844
+latency_ms            0.37        1.49
+group_auc_diff      0.0097      0.0306
+
+❌ Quality Gate: FAILED
+   - AUC 0.6771 < 0.75
+   - F1 0.1844 < 0.6
+   - regresja vs champion: AUC spadło o 0.2443
+```
+
+**Jak czytać wynik:** skrypt porównuje championa (regresja logistyczna) z challengerem (gradient boosting) na tym samym zbiorze testowym. Progi w skrypcie: AUC ≥ 0.75, F1 ≥ 0.60, latencja ≤ 50 ms na 1000 rekordów, spadek AUC względem championa ≤ 0.01, różnica AUC między grupami ≤ 0.10. W pierwszym przebiegu kandydat jest lepszy (AUC 0.9721 vs 0.9214), więc bramka przechodzi. W wariancie `--bad` (90% etykiet przetasowanych) naruszone są trzy warunki naraz: dwa progi bezwzględne i próg względny (0.9214 − 0.6771 = 0.2443). Latencja i fairness nadal mieszczą się w progach. Wartości latencji zależą od komputera i mogą się nieco różnić między uruchomieniami.
 
 **Pułapki przy projektowaniu bramek:**
 - **Zbiór testowy musi być zamrożony i wersjonowany.** Jeśli champion i challenger są oceniani na różnych danych, porównanie jest bezwartościowe.
@@ -797,12 +943,14 @@ fairness:
 
 ### Strategie wdrażania po przejściu bramki
 
+> 💡 Kolumna **Rollback** (wycofanie do poprzedniej wersji) mówi, jak szybko można wrócić do starego modelu, gdy nowy okazuje się gorszy.
+
 | Strategia | Jak działa | Ryzyko | Koszt | Rollback |
 |---|---|---|---|---|
-| **Recreate / big bang** | stary model wyłączony, nowy włączony | wysokie | niski | wolny (ponowny deploy) |
-| **Blue-green** | dwa środowiska, przełączenie ruchu | średnie | 2× zasoby | natychmiastowy |
-| **Canary** | 1% → 10% → 50% → 100% ruchu z monitoringiem | niskie | średni | natychmiastowy |
-| **Shadow** | nowy model dostaje kopię ruchu, odpowiedzi ignorowane | brak wpływu na użytkownika | 2× inferencja | niepotrzebny |
+| **Recreate / big bang** (jednorazowa podmiana) | stary model wyłączony, nowy włączony | wysokie | niski | wolny (ponowny deploy) |
+| **Blue-green** (niebiesko-zielone) | dwa środowiska, przełączenie ruchu | średnie | 2× zasoby | natychmiastowy |
+| **Canary** (wdrożenie kanarkowe) | 1% → 10% → 50% → 100% ruchu z monitoringiem | niskie | średni | natychmiastowy |
+| **Shadow** (wdrożenie w cieniu) | nowy model dostaje kopię ruchu, odpowiedzi ignorowane | brak wpływu na użytkownika | 2× inferencja | niepotrzebny |
 | **A/B test** | losowy podział użytkowników, test statystyczny KPI | niskie | wysoki (czas) | natychmiastowy |
 
 ```
@@ -819,6 +967,8 @@ Canary – automatyczna promocja z monitoringiem
 ---
 
 ## 5. Infrastructure as Code dla ML
+
+> 💡 **Infrastructure as Code** (infrastruktura jako kod) oznacza, że zasoby chmurowe (bucket na artefakty, endpoint, konto serwisowe z uprawnieniami) opisujemy w plikach wersjonowanych w git, a narzędzie (tu Terraform) tworzy je i aktualizuje automatycznie – zamiast „klikania” w konsoli.
 
 ### Terraform dla infrastruktury ML
 
@@ -986,6 +1136,8 @@ pipeline: setup lint test-unit validate-data train evaluate quality-gate
 
 ## 7. Pre-commit hooks dla ML
 
+> 💡 **Pre-commit hook** (hak uruchamiany przed commitem) to sprawdzenie wykonywane lokalnie przy `git commit`; jeśli się nie powiedzie, commit nie powstaje. To najwcześniejsza i najtańsza „bramka” w całym pipeline.
+
 ```yaml
 # .pre-commit-config.yaml
 repos:
@@ -1051,7 +1203,7 @@ repos:
 > ⚠️ **Pułapka 6: Brak powiązania artefaktu z wejściem**
 > W rejestrze jest `model_v17.pkl`, ale nikt nie wie, z jakiego commita i jakich danych powstał. Zapisuj manifest: hash commita, hash danych, wersje bibliotek, metryki (patrz `03_ci_pipeline_sim.py`).
 
-> ⚠️ **Pułapka 7: Training-serving skew**
+> ⚠️ **Pułapka 7: Training-serving skew (rozjazd między treningiem a serwowaniem)**
 > Preprocessing w treningu (pandas) i w serwisie (ręcznie przepisany w Javie) różnią się szczegółami. Rozwiązanie: jeden artefakt `Pipeline` (preprocessing + model) i test integracyjny porównujący predykcje offline i z endpointu dla tych samych rekordów.
 
 > ⚠️ **Pułapka 8: Niezablokowane zależności**
@@ -1068,7 +1220,54 @@ Zanim napiszesz workflow YAML, warto mieć lokalny odpowiednik całego pipeline'
 Pominięte: smoke-train, quality-gate, package-model, smoke-test
 ```
 
-> **▶️ Demo na żywo:** `python lectures/scripts/lecture_07/03_ci_pipeline_sim.py` (pełny przebieg + `outputs/model_manifest.json`) oraz `... --break-data` (pipeline zatrzymuje się na walidacji danych, kolejne etapy nie są uruchamiane).
+> **▶️ Demo na żywo:** `python lectures-PL/scripts/lecture_07/03_ci_pipeline_sim.py` (pełny przebieg + `lectures-PL/scripts/lecture_07/outputs/model_manifest.json`) oraz `... --break-data` (pipeline zatrzymuje się na walidacji danych, kolejne etapy nie są uruchamiane).
+
+**Przykładowy wynik** (pełny przebieg, kod wyjścia 0):
+
+```text
+[1/6] load-data ...
+      20000 wierszy, data_hash=351154f12dfb
+      ✅ OK (0.01s)
+[2/6] validate-data ...
+      ✅ OK (0.00s)
+[3/6] smoke-train ...
+      smoke AUC (10% danych) = 0.9252
+      ✅ OK (0.26s)
+[4/6] quality-gate ...
+      ✅ OK (0.00s)
+[5/6] package-model ...
+      zapisano model.joblib + model_manifest.json
+      ✅ OK (0.05s)
+[6/6] smoke-test ...
+      ✅ OK (0.03s)
+
+Pipeline zakończony sukcesem w 0.35s
+```
+
+Zapisany manifest (`outputs/model_manifest.json`):
+
+```text
+{
+  "model_sha256": "f6ce08b00fca",
+  "data_hash": "351154f12dfb",
+  "auc_smoke": 0.9252,
+  "created_at": "2026-12-11T16:16:48"
+}
+```
+
+**Przykładowy wynik** (`--break-data`, kod wyjścia 1):
+
+```text
+[1/6] load-data ...
+      20000 wierszy, data_hash=c92467c9052b
+      ✅ OK (0.03s)
+[2/6] validate-data ...
+      ❌ FAILED (0.00s): za dużo braków: 20.0% > 1%
+
+Pipeline zatrzymany (fail-fast). Pominięte etapy: smoke-train, quality-gate, package-model, smoke-test
+```
+
+**Jak czytać wynik:** smoke training na 10% z 20 000 wierszy daje AUC 0.9252, czyli powyżej progu 0.80 w etapie `quality-gate`, więc model zostaje spakowany. Manifest wiąże artefakt z danymi: ten sam `data_hash` widnieje w logu etapu `load-data`. W wariancie `--break-data` 20% wartości kolumny `f2` to braki, a dopuszczalne jest 1%, więc pipeline kończy się na etapie 2. Zmienił się też `data_hash` (`c92467c9052b`), bo zmieniły się dane. Hash modelu i data w manifeście będą u Ciebie inne.
 
 ### Porównanie narzędzi CI/CD dla ML
 
@@ -1083,7 +1282,7 @@ Pominięte: smoke-train, quality-gate, package-model, smoke-test
 
 ### GitOps dla modeli
 
-W GitOps repozytorium jest **jedynym źródłem prawdy** o tym, co działa na produkcji. Promocja modelu to po prostu commit (zwykle przez automatyczny PR) zmieniający wersję modelu w manifeście:
+W GitOps (zarządzaniu wdrożeniami przez git) repozytorium jest **jedynym źródłem prawdy** o tym, co działa na produkcji. Promocja modelu to po prostu commit (zwykle przez automatyczny PR) zmieniający wersję modelu w manifeście:
 
 ```yaml
 # deploy/production/model-config.yaml  (repo konfiguracyjne)

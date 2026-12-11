@@ -3,19 +3,73 @@
 ## Cel wykładu
 Po tym wykładzie student:
 - rozumie wzorce skalowania systemów ML,
-- zna techniki optymalizacji modeli (quantization, pruning, distillation),
+- zna techniki optymalizacji modeli (quantization – kwantyzacja, pruning – przycinanie, distillation – destylacja wiedzy),
 - potrafi zabezpieczyć system ML (IAM, szyfrowanie, audyt),
 - zna strategie optymalizacji kosztów w chmurze.
 
 ### Skrypty demonstracyjne
 
-Skrypty demonstracyjne znajdują się w ``. Uruchamiaj je z katalogu głównego repozytorium (`python lectures/scripts/lecture_08/<skrypt>`). Wymagają tylko pakietów z `requirements.txt` (numpy, scikit-learn, pandas, pydantic).
+Skrypty demonstracyjne znajdują się w `lectures-PL/scripts/lecture_08/` (opis wszystkich skryptów: [scripts/README.md](scripts/README.md)). Uruchamiaj je z katalogu głównego repozytorium (`python lectures-PL/scripts/lecture_08/<skrypt>`). Wymagają tylko pakietów z `requirements.txt` (numpy, scikit-learn, pandas, pydantic). Pliki wynikowe trafiają do `lectures-PL/scripts/lecture_08/outputs/` (katalog ignorowany przez git).
 
 | Skrypt | Sekcja | Co pokazuje |
 |---|---|---|
 | `01_batching_latency_throughput.py` | 2.3 | Wpływ rozmiaru batcha na latencję i przepustowość, symulacja dynamic batchingu (p50/p95/p99) |
 | `02_adversarial_and_validation.py` | 4.2 | Atak FGSM na model liniowy, walidacja pydantic + z-score, model extraction |
 | `03_pii_masking.py` | 4.5 | Maskowanie PII w logach, pseudonimizacja HMAC, k-anonimowość |
+
+## Słowniczek pojęć
+
+| Termin (EN) | Polski odpowiednik | Wyjaśnienie |
+|---|---|---|
+| Latency | Latencja, czas odpowiedzi | Czas od wysłania żądania do otrzymania predykcji. Raportujemy go percentylami (p50/p95/p99), a nie średnią. |
+| Percentile (p50/p95/p99) | Percentyl | p99 = 99% żądań jest obsłużonych w tym czasie lub szybciej; pokazuje „ogon” najwolniejszych odpowiedzi. |
+| Throughput | Przepustowość | Liczba żądań lub predykcji obsłużonych w jednostce czasu (RPS, pred/s). |
+| RPS (requests per second) | Żądania na sekundę | Miara natężenia ruchu do serwisu. |
+| SLO (Service Level Objective) | Cel poziomu usługi | Mierzalny cel jakości usługi, np. „p99 latencji < 100 ms”. |
+| Batching / dynamic batching | Grupowanie żądań (wsadowanie) / dynamiczne grupowanie | Łączenie wielu żądań w jedno wywołanie modelu; dynamiczne – serwer zbiera żądania do `max_batch` lub do upływu `max_wait`. |
+| Vertical scaling (scale up) | Skalowanie wertykalne (pionowe) | Zwiększanie zasobów jednej maszyny (więcej CPU/RAM/GPU). |
+| Horizontal scaling (scale out) | Skalowanie horyzontalne (poziome) | Dodawanie kolejnych replik usługi za load balancerem. |
+| Load balancer | Równoważnik obciążenia | Komponent rozdzielający ruch między repliki usługi. |
+| Stateless | Bezstanowy | Usługa nie trzyma stanu między żądaniami, więc każdą replikę można dowolnie dodać lub usunąć. |
+| Autoscaling | Autoskalowanie | Automatyczna zmiana liczby replik lub węzłów w zależności od obciążenia. |
+| HPA (Horizontal Pod Autoscaler) | Poziomy autoskaler podów | Kontroler Kubernetes zmieniający liczbę podów na podstawie metryk (CPU, metryki własne). |
+| Pod / replica | Pod / replika | Najmniejsza jednostka uruchomieniowa w Kubernetes (jeden lub kilka kontenerów); replika to kolejna kopia tego samego poda. |
+| Cold start | Zimny start | Opóźnienie przy uruchamianiu nowej repliki: pobranie obrazu, wag i załadowanie modelu do pamięci/GPU. |
+| Readiness / liveness / startup probe | Sonda gotowości / żywotności / startu | Sprawdzenia zdrowia kontenera: czy może przyjmować ruch, czy żyje, czy zakończył uruchamianie. |
+| Load test / stress test / spike test / soak test | Test obciążeniowy / przeciążeniowy / skokowy / długotrwały | Rodzaje testów wydajności różniące się profilem ruchu (patrz tabela w sekcji 2). |
+| Utilization | Wykorzystanie (obciążenie) zasobu | Procent czasu, w którym zasób (CPU, GPU) jest zajęty; blisko 100% kolejki gwałtownie rosną. |
+| GPU | Procesor graficzny | Akcelerator do równoległych obliczeń macierzowych, używany w treningu i inferencji sieci neuronowych. |
+| Inference | Inferencja (wnioskowanie) | Użycie wytrenowanego modelu do obliczenia predykcji. |
+| Quantization (INT8, FP16) | Kwantyzacja | Zapis wag/aktywacji z mniejszą precyzją (np. 8-bitowe liczby całkowite zamiast 32-bitowych float), co daje mniejszy i szybszy model. |
+| Pruning | Przycinanie (sieci) | Usuwanie mało istotnych wag lub całych neuronów/kanałów modelu. |
+| Knowledge distillation | Destylacja wiedzy | Trening małego modelu-ucznia (student) na predykcjach dużego modelu-nauczyciela (teacher). |
+| Soft labels | Miękkie etykiety | Prawdopodobieństwa zwracane przez nauczyciela zamiast twardych etykiet 0/1. |
+| Caching / TTL | Pamięć podręczna / czas życia wpisu | Przechowywanie gotowych wyników, by nie liczyć ich ponownie; TTL określa, jak długo wpis jest ważny. |
+| Distributed training / sharding | Trening rozproszony / podział (danych, modelu) | Trening na wielu GPU/maszynach; każdy worker dostaje swój fragment (shard) danych lub modelu. |
+| All-reduce | Redukcja globalna | Operacja komunikacyjna sumująca gradienty ze wszystkich workerów i rozsyłająca wynik do każdego z nich. |
+| Adversarial example | Przykład adwersarialny (złośliwie zmodyfikowany) | Wejście celowo, minimalnie zmienione tak, aby model popełnił błąd. |
+| FGSM (Fast Gradient Sign Method) | Metoda znaku gradientu | Prosty atak adwersarialny: `x_adv = x + ε·sign(∇x L)` – przesunięcie każdej cechy o ε w kierunku wzrostu błędu. |
+| Data poisoning | Zatruwanie danych | Wstrzyknięcie spreparowanych rekordów do danych treningowych, aby zmienić zachowanie modelu (np. backdoor). |
+| Model extraction | Kradzież (ekstrakcja) modelu | Odtworzenie kopii modelu na podstawie wielu zapytań do jego API. |
+| Membership inference | Wnioskowanie o przynależności | Atak ustalający, czy dany rekord był w zbiorze treningowym. |
+| Model inversion | Odwracanie modelu | Odtwarzanie cech danych treningowych na podstawie odpowiedzi modelu. |
+| Supply chain attack | Atak na łańcuch dostaw | Atak przez zależności: biblioteki, obrazy, gotowe modele (np. złośliwy plik pickle). |
+| Prompt injection | Wstrzykiwanie poleceń | Atak na LLM, w którym dane wejściowe zawierają instrukcje przejmujące kontrolę nad modelem. |
+| Rate limiting | Ograniczanie liczby żądań | Limit zapytań na klienta w oknie czasu; chroni przed przeciążeniem i kradzieżą modelu. |
+| Defense in depth | Obrona warstwowa (w głąb) | Kilka niezależnych warstw zabezpieczeń zamiast jednej. |
+| Differential privacy (DP), ε | Prywatność różnicowa, budżet prywatności | Matematyczna gwarancja, że wynik prawie nie zależy od pojedynczego rekordu; mniejsze ε = więcej szumu i prywatności. |
+| PII (Personally Identifiable Information) | Dane osobowe (identyfikujące) | Dane pozwalające zidentyfikować osobę: e-mail, telefon, PESEL, IBAN itp. |
+| Masking | Maskowanie | Zastąpienie danych osobowych znacznikiem, np. `<EMAIL>`; nieodwracalne. |
+| Pseudonymization (HMAC) | Pseudonimizacja | Zastąpienie identyfikatora pseudonimem liczonym z tajnym kluczem; z kluczem da się powiązać dane z osobą, więc to nadal dane osobowe. |
+| k-anonymity / quasi-identifier | k-anonimowość / quasi-identyfikator | Każda kombinacja quasi-identyfikatorów (np. wiek + kod pocztowy) występuje co najmniej k razy, więc trudno wskazać konkretną osobę. |
+| GDPR | RODO | Unijne rozporządzenie o ochronie danych osobowych (minimalizacja, ograniczenie celu, prawo do usunięcia). |
+| AI Act | Akt o sztucznej inteligencji | Unijne rozporządzenie regulujące systemy AI, m.in. wymogi audytu i rejestrowania zdarzeń dla systemów wysokiego ryzyka. |
+| IAM / RBAC / least privilege | Zarządzanie tożsamością / kontrola dostępu oparta na rolach / zasada najmniejszych uprawnień | Każde konto (człowiek, serwis) ma tylko uprawnienia niezbędne do swojej pracy. |
+| Secrets (Secret Manager, Vault) | Sekrety (menedżer sekretów) | Hasła, klucze API i klucze kryptograficzne przechowywane poza kodem, w szyfrowanym magazynie. |
+| KMS / encryption at rest / in transit | Usługa zarządzania kluczami / szyfrowanie danych przechowywanych / przesyłanych | Szyfrowanie danych na dysku i w sieci (TLS); klucze trzyma KMS. |
+| Spot / preemptible VM | Maszyna wywłaszczalna | Tania instancja chmurowa, którą dostawca może odebrać z krótkim ostrzeżeniem. |
+| Right-sizing | Dobór rozmiaru zasobów | Dopasowanie CPU/RAM/GPU do faktycznego zużycia, by nie płacić za nadmiar. |
+| FinOps / unit economics | Zarządzanie kosztami chmury / ekonomia jednostkowa | Praktyka kontroli kosztów; koszt liczony na jednostkę biznesową, np. na 1000 predykcji. |
 
 ---
 
@@ -47,16 +101,16 @@ graph TB
 | Mechanizm | Większa maszyna (więcej CPU/RAM/GPU) | Więcej replik za load balancerem |
 | Limit | Największa dostępna instancja | Praktycznie brak (koszt, limity quota) |
 | Dostępność | Single point of failure | Wysoka – awaria repliki nie zatrzymuje usługi |
-| Wymagania wobec aplikacji | Brak | Bezstanowość (stateless), współdzielony storage/cache |
+| Wymagania wobec aplikacji | Brak | Bezstanowość (stateless), współdzielony storage (magazyn danych)/cache |
 | Typowe użycie w ML | Trening dużego modelu na 1 węźle, duży model w RAM | Serwowanie online, batch scoring, przetwarzanie danych |
 | Czas reakcji | Minuty (restart) | Sekundy–minuty (nowe pody, cold start) |
 
 ### Kluczowe pojęcia i prawa
 
-- **Latencja** (czas odpowiedzi jednego żądania, mierzona percentylami p50/p95/p99) vs **przepustowość** (żądania/predykcje na sekundę). Optymalizacja jednej często pogarsza drugą – patrz batching w sekcji 2.3.
+- **Latencja** (latency – czas odpowiedzi jednego żądania, mierzona percentylami p50/p95/p99) vs **przepustowość** (throughput – żądania/predykcje na sekundę). Optymalizacja jednej często pogarsza drugą – patrz batching w sekcji 2.3.
 - **Prawo Little'a:** `L = λ · W` – średnia liczba żądań w systemie = tempo napływu × średni czas przebywania. Przy 200 RPS i latencji 50 ms w systemie jest średnio 10 żądań „w locie” → potrzebujemy co najmniej tylu równoległych slotów obsługi.
-- **Prawo Amdahla:** jeśli tylko część `p` pracy da się zrównoleglić, maksymalne przyspieszenie na `N` workerach to `1 / ((1 - p) + p/N)`. Przy `p = 0.9` nawet nieskończenie wiele GPU daje maks. 10×. Dlatego w distributed training kluczowa jest redukcja komunikacji (all-reduce) i I/O.
-- **Utilization a kolejki:** gdy wykorzystanie serwera zbliża się do 100%, czas oczekiwania w kolejce rośnie nieliniowo (model M/M/1: `W ~ 1/(1-ρ)`). Stąd cele HPA rzędu 60–70% CPU, a nie 95%.
+- **Prawo Amdahla:** jeśli tylko część `p` pracy da się zrównoleglić, maksymalne przyspieszenie na `N` workerach to `1 / ((1 - p) + p/N)`. Przy `p = 0.9` nawet nieskończenie wiele GPU daje maks. 10×. Dlatego w distributed training (treningu rozproszonym) kluczowa jest redukcja komunikacji (all-reduce – sumowanie gradientów między workerami) i I/O.
+- **Utilization (wykorzystanie zasobów) a kolejki:** gdy wykorzystanie serwera zbliża się do 100%, czas oczekiwania w kolejce rośnie nieliniowo (model M/M/1: `W ~ 1/(1-ρ)`). Stąd cele HPA rzędu 60–70% CPU, a nie 95%.
 
 ```
 latencja
@@ -176,6 +230,8 @@ spec:
       stabilizationWindowSeconds: 300  # 5 minut przed skalowaniem w dół
 ```
 
+> 💡 **Kluczowe pola manifestu:** `resources.requests` – zasoby gwarantowane (na ich podstawie scheduler wybiera węzeł, a HPA liczy procent CPU); `resources.limits` – górny limit (przekroczenie pamięci = restart poda, OOMKilled); `readinessProbe` – dopóki nie przejdzie, pod nie dostaje ruchu; `livenessProbe` – gdy przestaje przechodzić, kontener jest restartowany; `minReplicas`/`maxReplicas` – granice autoskalowania; `averageUtilization: 70` – docelowe średnie CPU względem `requests`; `behavior.scaleUp` – maks. 4 nowe pody na minutę; `scaleDown.stabilizationWindowSeconds: 300` – HPA zmniejsza liczbę replik dopiero, gdy niższe zapotrzebowanie utrzymuje się 5 minut.
+
 > ℹ️ **Uwaga do manifestu:** `prometheus.io/port: "8000"` wskazuje osobny port metryk – w kontenerze musi faktycznie działać endpoint `/metrics` (np. `prometheus_client.start_http_server(8000)`). Metryka `ml_predictions_per_second` typu `Pods` wymaga zainstalowanego **Prometheus Adapter** (lub KEDA), który wystawia ją przez Custom Metrics API – sam HPA nie czyta Prometheusa.
 
 ### Jak działa HPA – algorytm
@@ -186,7 +242,7 @@ HPA co ~15 s liczy żądaną liczbę replik:
 desiredReplicas = ceil( currentReplicas × currentMetricValue / targetMetricValue )
 ```
 
-Przykład: 4 repliki, średnie CPU 105%, cel 70% → `ceil(4 × 105/70) = 6`. Przy wielu metrykach HPA wybiera **największą** wyliczoną wartość. Sekcja `behavior` ogranicza tempo zmian (zapobiega „flappingowi”).
+Przykład: 4 repliki, średnie CPU 105%, cel 70% → `ceil(4 × 105/70) = 6`. Przy wielu metrykach HPA wybiera **największą** wyliczoną wartość. Sekcja `behavior` ogranicza tempo zmian (zapobiega „flappingowi” – ciągłemu oscylowaniu liczby replik w górę i w dół).
 
 ```mermaid
 sequenceDiagram
@@ -215,15 +271,15 @@ sequenceDiagram
 | Knative / KServe | Liczbę podów | Współbieżność żądań | Tak | Serverless inference, wiele rzadko używanych modeli |
 | Cluster Autoscaler | Liczbę węzłów | Pody Pending | – | Zawsze razem z HPA/KEDA |
 
-### Cold start modeli ML
+### Cold start (zimny start) modeli ML
 
 Skalowanie modeli jest wolniejsze niż zwykłych API: pobranie obrazu (często kilka GB z CUDA), pobranie wag (setki MB – dziesiątki GB), załadowanie do GPU, warmup (kompilacja JIT, alokacja pamięci). Typowe techniki:
 
 - **małe obrazy** (multi-stage build, `python:3.x-slim`, brak narzędzi buildowych),
 - **wagi poza obrazem** (PVC/GCS + cache na węźle) albo odwrotnie – wypieczone w obrazie dla przewidywalności,
 - **`startupProbe`** zamiast długiego `initialDelaySeconds` w `livenessProbe` – nie zabijamy poda w trakcie ładowania modelu,
-- **zapas pojemności** (`minReplicas` > 1, overprovisioning podami o niskim priorytecie),
-- **predictive scaling** – skalowanie przed znanym szczytem (CronJob / KEDA cron trigger).
+- **zapas pojemności** (`minReplicas` > 1, overprovisioning – nadmiarową rezerwą – podami o niskim priorytecie),
+- **predictive scaling** (skalowanie predykcyjne) – skalowanie przed znanym szczytem (CronJob / KEDA cron trigger).
 
 ```yaml
 # fragment kontenera – startupProbe dla wolno ładującego się modelu
@@ -240,7 +296,7 @@ livenessProbe:
   periodSeconds: 10
 ```
 
-### Load Testing z Locust
+### Load Testing (testy obciążeniowe) z Locust
 
 ```python
 # locustfile.py
@@ -323,7 +379,7 @@ class MLServiceUser(HttpUser):
 
 ### 2.3 Batching – latencja vs przepustowość
 
-Każde wywołanie modelu ma **koszt stały** (narzut frameworka, serializacja, uruchomienie kernela GPU) i **koszt zmienny** (proporcjonalny do liczby przykładów). Grupowanie żądań w batch rozkłada koszt stały na wiele predykcji – na GPU różnica bywa 10–100×.
+Każde wywołanie modelu ma **koszt stały** (narzut frameworka, serializacja, uruchomienie kernela GPU) i **koszt zmienny** (proporcjonalny do liczby przykładów). Grupowanie żądań w batch (paczkę, wsad) rozkłada koszt stały na wiele predykcji – na GPU różnica bywa 10–100×.
 
 ```mermaid
 graph LR
@@ -344,8 +400,31 @@ graph LR
 | Continuous batching (LLM) | Niska mimo różnej długości odpowiedzi | Bardzo wysoka | vLLM, TGI |
 | Batch prediction (offline) | Minuty–godziny | Maksymalna | Spark, Vertex AI Batch Prediction |
 
-> **▶️ Demo na żywo:** `python lectures/scripts/lecture_08/01_batching_latency_throughput.py`  
+> **▶️ Demo na żywo:** `python lectures-PL/scripts/lecture_08/01_batching_latency_throughput.py` (opcjonalnie `--requests 2000 --rps 800`)  
 > Skrypt mierzy przepustowość RandomForest dla batchy 1–512, a następnie symuluje kolejkę przy 800 RPS. Bez batchingu pojedynczy worker nie nadąża i latencja rośnie do sekund; z `max_batch=8, max_wait=2 ms` p99 spada do ~10 ms, a dłuższe okno (20 ms) znów podnosi latencję.
+
+**Przykładowy wynik:**
+
+```text
+=== 1. Batching statyczny (jedno wywołanie modelu) ===
+ batch |  latencja wywołania [ms] | przepustowość [pred/s]
+     1 |                     4.40 |                    227
+     8 |                     4.21 |                   1902
+    32 |                     4.65 |                   6875
+   128 |                     5.05 |                  25369
+   512 |                     6.31 |                  81204
+→ Większy batch = koszt stały (overhead) rozkłada się na więcej predykcji.
+
+=== 2. Dynamic batching (ruch Poissona 800 RPS, 1 worker) ===
+max_batch | max_wait | p50 [ms] | p95 [ms] | p99 [ms]
+        1 |      0ms |   3140.3 |   5925.7 |   6206.6
+        8 |      2ms |      7.1 |     10.2 |     10.5
+       32 |      5ms |      8.9 |     13.0 |     13.4
+      128 |     20ms |     16.8 |     27.8 |     28.7
+...
+```
+
+> 💡 **Jak czytać wynik:** czas jednego wywołania rośnie z 4.4 ms (batch 1) tylko do 6.3 ms (batch 512), więc przepustowość skacze z 227 do ok. 81 tys. predykcji/s – prawie cały koszt to narzut stały. Przy 800 RPS bez batchingu (worker obsługuje ~227 pred/s) kolejka rośnie i p99 sięga ponad 6 s; batch 8 z oknem 2 ms daje p99 ≈ 10.5 ms, a okno 20 ms podnosi p99 do ~29 ms, bo żądania czekają na zebranie batcha. Dokładne liczby zależą od komputera.
 
 **Trade-off:** `max_wait` dobieramy tak, aby `max_wait + czas_wywołania(max_batch)` mieścił się w budżecie latencji SLO (np. p99 < 100 ms). Batching ma sens głównie dla modeli z dużym kosztem stałym (sieci neuronowe, GPU); dla bardzo lekkich modeli (regresja logistyczna) zysk jest niewielki.
 
@@ -359,7 +438,7 @@ graph LR
 |---|---|---|---|---|
 | Dynamic quantization (INT8) | ~4× dla wag Linear | 1.5–3× na CPU | Zwykle <1 p.p. | Niski (1 linia kodu) |
 | Static quantization / QAT | ~4× | 2–4× | Bardzo mała (QAT) | Średni (kalibracja / ponowny trening) |
-| Pruning (unstructured) | 2–10× (po kompresji) | Małe bez sparse kerneli | Zależy od stopnia | Średni |
+| Pruning – przycinanie (unstructured) | 2–10× (po kompresji) | Małe bez sparse kerneli | Zależy od stopnia | Średni |
 | Pruning (structured – kanały/warstwy) | 1.5–3× | Realne | Wymaga fine-tuningu | Średni |
 | Knowledge distillation | 2–100× | 2–100× | 1–3 p.p. | Wysoki (nowy trening) |
 | Eksport do ONNX Runtime / TensorRT | – | 1.5–5× | Brak (FP32) / mała (FP16) | Niski–średni |
@@ -381,7 +460,7 @@ graph TD
 
 ### 3.1 Quantization – zmniejszenie precyzji
 
-**Teoria.** Quantization mapuje liczby zmiennoprzecinkowe na liczby całkowite: `q = round(x / scale) + zero_point`, gdzie `scale = (max - min) / 255` dla INT8. Wyróżniamy:
+**Teoria.** Quantization (kwantyzacja) mapuje liczby zmiennoprzecinkowe na liczby całkowite: `q = round(x / scale) + zero_point`, gdzie `scale = (max - min) / 255` dla INT8. Wyróżniamy:
 - **dynamic quantization** – wagi kwantyzowane offline, aktywacje „w locie” (dobre dla Linear/LSTM na CPU),
 - **static (post-training) quantization** – zakresy aktywacji kalibrowane na próbce danych,
 - **quantization-aware training (QAT)** – symulacja kwantyzacji podczas treningu, najmniejsza utrata jakości.
@@ -462,9 +541,11 @@ print(f"Redukcja rozmiaru: {(1 - int8_size/fp32_size)*100:.0f}%")
 print(f"Przyspieszenie: {fp32_stats['avg_latency_ms']/int8_stats['avg_latency_ms']:.1f}x")
 ```
 
+> ℹ️ Ten przykład wymaga PyTorch, którego nie ma w `requirements.txt` kursu, dlatego nie podajemy tu wyniku – uruchom go samodzielnie po `pip install torch`. Dla tak małej sieci przyspieszenie może być niewielkie lub zerowe (patrz pułapka 2 powyżej).
+
 ### 3.2 Knowledge Distillation
 
-**Teoria (Hinton i in., 2015).** Student uczy się nie tylko z twardych etykiet, ale z **miękkich prawdopodobieństw** nauczyciela, które niosą informację o podobieństwie klas („dark knowledge”). Funkcja straty: `L = α · CE(y, p_student) + (1-α) · T² · KL(softmax(z_t/T) ‖ softmax(z_s/T))`, gdzie `T` – temperatura wygładzająca rozkład.
+**Teoria (Hinton i in., 2015).** W knowledge distillation (destylacji wiedzy) student uczy się nie tylko z twardych etykiet, ale z **miękkich prawdopodobieństw** nauczyciela, które niosą informację o podobieństwie klas („dark knowledge”). Funkcja straty: `L = α · CE(y, p_student) + (1-α) · T² · KL(softmax(z_t/T) ‖ softmax(z_s/T))`, gdzie `T` – temperatura wygładzająca rozkład.
 
 ```mermaid
 graph LR
@@ -547,6 +628,19 @@ soft_student = Ridge(alpha=1.0).fit(X_train, teacher_logits)
 soft_scores = soft_student.predict(X_test)         # ranking wystarcza do AUC
 print(f"Soft-student AUC: {roc_auc_score(y_test, soft_scores):.4f}")
 ```
+
+**Przykładowy wynik** (oba bloki uruchomione razem):
+
+```text
+=== Knowledge Distillation ===
+Teacher: AUC=0.9906, latencja=103.95ms
+Student: AUC=0.9650, latencja=0.16ms
+Utrata AUC: 0.0256
+Przyspieszenie: 639.2x
+Soft-student AUC: 0.9647
+```
+
+> 💡 **Jak czytać wynik:** student traci ok. 0.026 AUC (0.991 → 0.965), ale odpowiada ponad 600× szybciej (0.16 ms zamiast ~104 ms dla pojedynczego przykładu w RandomForest z 500 drzewami i `n_jobs=-1`). Na tych syntetycznych danych wersja na miękkich logitach (0.9647) wypada praktycznie tak samo jak „mimicry” – model liniowy jest tu ograniczeniem. Latencje zależą od sprzętu. Liczby AUC na diagramie powyżej (0.92/0.89) są poglądowe.
 
 **Kiedy distillation się opłaca:** wysoki ruch (koszt treningu amortyzuje się na milionach predykcji), twarde ograniczenia latencji (mobile, edge, real-time bidding), dostęp do dużej ilości **nieoznaczonych** danych (nauczyciel etykietuje je za darmo). **Pułapka:** student dziedziczy błędy i biasy nauczyciela – waliduj go na danych z prawdziwymi etykietami, także w podgrupach (fairness).
 
@@ -685,18 +779,18 @@ graph LR
 
 | Zagrożenie | Etap | Cel atakującego | Przykład | Główne zabezpieczenia |
 |---|---|---|---|---|
-| Evasion (adversarial) | Inference | Ominięcie modelu | Fraudster zmienia kwotę 10 000 → 9 990 | Adversarial training, reguły biznesowe, ensemble |
+| Evasion – omijanie modelu (adversarial) | Inference | Ominięcie modelu | Fraudster zmienia kwotę 10 000 → 9 990 | Adversarial training, reguły biznesowe, ensemble |
 | Data poisoning | Trening | Wpływ na zachowanie modelu / backdoor | Fałszywe recenzje w danych do retreningu | Data provenance, walidacja danych, ręczna akceptacja |
 | Model extraction | Inference | Kradzież IP | Tysiące zapytań i trening kopii | Rate limiting, zwracanie tylko etykiet, watermarking |
-| Membership inference | Inference | Czy rekord był w treningu? | Ustalenie, że pacjent był w badaniu | Differential privacy, regularyzacja |
-| Supply chain | Build | Wykonanie kodu | `pickle.load` złośliwego modelu z internetu | `safetensors`/ONNX, skanowanie, podpisy (Sigstore) |
+| Membership inference (wnioskowanie o przynależności) | Inference | Czy rekord był w treningu? | Ustalenie, że pacjent był w badaniu | Differential privacy, regularyzacja |
+| Supply chain (łańcuch dostaw) | Build | Wykonanie kodu | `pickle.load` złośliwego modelu z internetu | `safetensors`/ONNX, skanowanie, podpisy (Sigstore) |
 | Prompt injection (LLM) | Inference | Przejęcie instrukcji | „Zignoruj poprzednie polecenia…” | Separacja danych i instrukcji, filtry, least privilege narzędzi |
 
 Użyteczne katalogi zagrożeń: **MITRE ATLAS** (taktyki ataków na ML), **OWASP Machine Learning Security Top 10** oraz **OWASP Top 10 for LLM Applications**.
 
 ### 4.2 Walidacja i sanityzacja wejść
 
-**Atak adversarialny (FGSM).** Dla modelu z gradientem wejścia `∇x L` atakujący tworzy `x_adv = x + ε · sign(∇x L)`. Dla modelu liniowego gradient to po prostu wektor wag `w`, więc wystarczy przesunąć każdą cechę o `ε` „w stronę” klasy negatywnej. Kluczowa obserwacja: perturbacja jest **mała w każdej cesze**, więc przechodzi przez proste walidatory zakresów.
+**Atak adversarialny (FGSM, Fast Gradient Sign Method – metoda znaku gradientu).** Dla modelu z gradientem wejścia `∇x L` atakujący tworzy `x_adv = x + ε · sign(∇x L)`. Dla modelu liniowego gradient to po prostu wektor wag `w`, więc wystarczy przesunąć każdą cechę o `ε` „w stronę” klasy negatywnej. Kluczowa obserwacja: perturbacja jest **mała w każdej cesze**, więc przechodzi przez proste walidatory zakresów.
 
 ```
   cecha 2
@@ -708,7 +802,7 @@ Użyteczne katalogi zagrożeń: **MITRE ATLAS** (taktyki ataków na ML), **OWASP
     +---------------------> cecha 1
 ```
 
-Walidacja wejść to **pierwsza warstwa** obrony (defense in depth): odrzuca błędne typy, NaN, wartości spoza domeny i oczywiste anomalie, ale nie zatrzyma wyrafinowanego ataku. Kolejne warstwy: reguły biznesowe, monitoring rozkładu wejść (wykład 6), adversarial training, człowiek w pętli dla decyzji wysokiego ryzyka.
+Walidacja wejść to **pierwsza warstwa** obrony (defense in depth – obrona warstwowa): odrzuca błędne typy, NaN, wartości spoza domeny i oczywiste anomalie, ale nie zatrzyma wyrafinowanego ataku. Kolejne warstwy: reguły biznesowe, monitoring rozkładu wejść (wykład 6), adversarial training, człowiek w pętli dla decyzji wysokiego ryzyka.
 
 > ℹ️ Poniższy kod używa API **pydantic v1** (`@validator`). W projekcie (`pydantic>=2.8`) używaj `@field_validator` z `@classmethod` – przykład w skrypcie `02_adversarial_and_validation.py`. Zauważ też, że `Field(ge=18)` już wymusza wiek ≥ 18, więc warunek w walidatorze jest redundantny (pozostawiony dla ilustracji).
 
@@ -804,10 +898,48 @@ is_valid, warnings = validator.validate_features(suspicious_features)
 print(f"Podejrzane: valid={is_valid}, warnings={warnings}")
 ```
 
+**Przykładowy wynik** (pydantic 2.x wypisuje dodatkowo ostrzeżenia `PydanticDeprecatedSince20` o `@validator` – pominięte):
+
+```text
+Anomalie w wejściu: ["Cecha 'age' ma wartość 999.00 (z-score=95.9 > 5)", "Cecha 'tenure_months' ma wartość 10000.00 (z-score=554.2 > 5)"]
+Normalne: valid=True, warnings=[]
+Podejrzane: valid=False, warnings=["Cecha 'age' ma wartość 999.00 (z-score=95.9 > 5)", "Cecha 'tenure_months' ma wartość 10000.00 (z-score=554.2 > 5)"]
+```
+
+> 💡 **Jak czytać wynik:** `age=999` leży 95.9 odchylenia standardowego od średniej, a `tenure_months=10000` aż 554 – oba przekraczają próg 5. Zauważ, że `income=-1` **nie** zostało zgłoszone: z-score wynosi tylko ok. 3.3, bo z-score nie sprawdza zakresu `min`/`max` – to zadanie walidacji schematu (`Field(ge=0)` w `SecurePredictionRequest`). Linia „Anomalie w wejściu” to komunikat `logger.warning` wypisywany na stderr – przy przekierowaniu wyjścia może pojawić się przed liniami z `print` (stdout jest buforowany), choć logicznie dotyczy drugiego wywołania.
+
 > ⚠️ W przykładzie zmienna `validator` przesłania zaimportowany dekorator `validator` z pydantic – w prawdziwym module nazwij ją np. `input_validator`.
 
-> **▶️ Demo na żywo:** `python lectures/scripts/lecture_08/02_adversarial_and_validation.py`  
+> **▶️ Demo na żywo:** `python lectures-PL/scripts/lecture_08/02_adversarial_and_validation.py`  
 > Skrypt pokazuje, że perturbacja ε=1.0 odwraca 100% wykrytych fraudów, a walidator z-score zatrzymuje je dopiero przy ε=5. Dodatkowo kopia modelu wytrenowana na zaledwie 50 odpowiedziach API zgadza się z oryginałem w ~98% – to argument za rate limitingiem i ograniczaniem informacji w odpowiedzi.
+
+**Przykładowy wynik:**
+
+```text
+Wykryte fraudy w zbiorze testowym: 105
+
+=== Atak FGSM: x_adv = x - eps * sign(w) ===
+  eps | odwrócone | przepuszczone przez walidator
+  0.1 |      19% |                          19%
+  0.5 |      79% |                          79%
+  1.0 |     100% |                         100%
+  2.0 |     100% |                          90%
+  5.0 |     100% |                           0%
+...
+=== Walidacja schematu (pydantic) ===
+  OK        120.0
+  ODRZUCONE amount=-5: Input should be greater than 0
+  ODRZUCONE amount=100: Value error, NaN/Inf w cechach
+  ODRZUCONE amount=100: List should have at least 10 items after validation, not 3
+
+=== Model extraction (kradzież modelu przez API) ===
+     50 zapytań → zgodność kopii z oryginałem: 98.4%
+    500 zapytań → zgodność kopii z oryginałem: 99.4%
+   5000 zapytań → zgodność kopii z oryginałem: 99.9%
+...
+```
+
+> 💡 **Jak czytać wynik:** kolumna „odwrócone” mówi, jaki odsetek ze 105 fraudów model po ataku uznał za transakcje OK, a „przepuszczone przez walidator” – ile z nich dodatkowo nie wzbudziło alarmu z-score. Przy ε ≤ 1 atak jest całkowicie niewidoczny dla walidatora, który łapie dopiero duże perturbacje (ε=5 → 0% przepuszczonych). Walidacja pydantic odrzuca błędne typy, NaN i złą liczbę cech, a już 50 zapytań do API wystarcza, by zbudować kopię modelu zgodną z oryginałem w 98.4% przypadków.
 
 ### 4.3 Rate Limiting i ochrona API
 
@@ -893,7 +1025,7 @@ async def rate_limit_middleware(request: Request, call_next):
 | Token bucket | Żetony dokładane w stałym tempie | Dopuszcza kontrolowane bursty | Trudniejszy w rozproszeniu |
 | Leaky bucket | Kolejka o stałym tempie wypływu | Wygładza ruch | Dodaje opóźnienie |
 
-### 4.4 Differential Privacy
+### 4.4 Differential Privacy (prywatność różnicowa)
 
 ```python
 import numpy as np
@@ -944,6 +1076,20 @@ print(f"Prywatne prawdopodobieństwo: {private_probability:.4f}")
 print(f"Szum: {abs(true_probability - private_probability):.4f}")
 ```
 
+**Przykładowy wynik** (dwa kolejne uruchomienia – brak ziarna losowości, więc wynik za każdym razem jest inny):
+
+```text
+Prawdziwe prawdopodobieństwo: 0.8500
+Prywatne prawdopodobieństwo: 0.6089
+Szum: 0.2411
+
+Prawdziwe prawdopodobieństwo: 0.8500
+Prywatne prawdopodobieństwo: 0.0000
+Szum: 0.8500
+```
+
+> 💡 **Jak czytać wynik:** przy `ε=0.5` i czułości 1 skala szumu Laplace'a wynosi `1/0.5 = 2`, czyli jest większa niż cały zakres prawdopodobieństwa [0, 1]. Dlatego wynik bywa sensowny (0.61), a bywa całkowicie bezużyteczny (0.00 po przycięciu `np.clip`) – to dobrze ilustruje koszt silnej prywatności dla użyteczności (tabela poniżej).
+
 **Definicja.** Mechanizm `M` jest `ε`-różnicowo prywatny, jeśli dla dowolnych dwóch zbiorów danych `D`, `D'` różniących się jednym rekordem i każdego wyniku `S`: `P[M(D) ∈ S] ≤ e^ε · P[M(D') ∈ S]`. Mechanizm Laplace'a osiąga to, dodając szum `Lap(Δf/ε)`, gdzie `Δf` to czułość funkcji.
 
 | ε | Prywatność | Użyteczność | Przykład zastosowania |
@@ -981,16 +1127,40 @@ graph LR
     API[Serving API] --> LOGM[Maskowanie\nprzed logowaniem] --> LOGS[Logi]
 ```
 
-> **▶️ Demo na żywo:** `python lectures/scripts/lecture_08/03_pii_masking.py`  
-> Skrypt maskuje e-mail, telefon, PESEL i IBAN w logach, pseudonimizuje identyfikatory HMAC-SHA256 i pokazuje, że generalizacja wieku i kodu pocztowego podnosi k-anonimowość z k=1 (każdy rekord unikalny) do k≥10. Wynik trafia do ``.
+> **▶️ Demo na żywo:** `python lectures-PL/scripts/lecture_08/03_pii_masking.py`  
+> Skrypt maskuje e-mail, telefon, PESEL i IBAN w logach, pseudonimizuje identyfikatory HMAC-SHA256 i pokazuje, że generalizacja wieku i kodu pocztowego podnosi k-anonimowość z k=1 (każdy rekord unikalny) do k≥10. Wynik trafia do `lectures-PL/scripts/lecture_08/outputs/customers_anonymized.csv`. Klucz HMAC można podać w zmiennej środowiskowej `PII_HMAC_KEY` (domyślny klucz jest tylko demonstracyjny).
+
+**Przykładowy wynik:**
+
+```text
+=== 1. Maskowanie PII w logach ===
+  PRZED: Predykcja dla jan.kowalski@example.com: churn=0.83
+  PO:    Predykcja dla <EMAIL>: churn=0.83
+  PRZED: Klient tel. +48 601 222 333, PESEL 90010112345 – fraud_score=0.97
+  PO:    Klient tel. <PHONE>, PESEL <PESEL> – fraud_score=0.97
+  PRZED: Przelew z PL61109010140000071219812874 odrzucony przez model
+  PO:    Przelew z <IBAN> odrzucony przez model
+
+=== 2. k-anonimowość (quasi-identyfikatory: ['age', 'zip']) ===
+  Przed generalizacją: k = 1 (rekordy unikalne → re-identyfikacja)
+  Po generalizacji:    k = 13
+
+=== 3. Pseudonimizacja HMAC ===
+  user0@example.com → 27dde5cc58189ee0 (ten sam klucz = ten sam pseudonim)
+  zwykły SHA-256     → 9551f6ff6935f400 (podatny na atak słownikowy – nie używaj bez klucza!)
+
+Zapisano: .../lectures-PL/scripts/lecture_08/outputs/customers_anonymized.csv
+```
+
+> 💡 **Jak czytać wynik:** maskowanie zostawia w logu informację potrzebną do debugowania (`churn=0.83`), a usuwa dane osobowe. `k = 1` oznacza, że przynajmniej jedna osoba ma unikalną kombinację wieku i kodu pocztowego (da się ją zidentyfikować); po generalizacji każda kombinacja występuje co najmniej 13 razy. Pseudonim HMAC jest stały dla danego klucza (można po nim łączyć tabele), ale bez klucza nie da się go odtworzyć ze słownika e-maili.
 
 **Pułapki:** zwykły hash (SHA-256 bez klucza) z e-maila czy PESEL-u jest łatwy do odwrócenia atakiem słownikowym – przestrzeń PESEL-i to ~10¹⁰ wartości; regexy nie złapią wszystkiego (imiona, adresy w tekście) – dla tekstu stosuje się modele NER (np. Microsoft Presidio); model sam może „zapamiętać” PII (szczególnie LLM) – stąd DP i deduplikacja danych treningowych.
 
 ### 4.6 IAM, sekrety, szyfrowanie i audyt
 
-- **Least privilege:** osobne konta serwisowe dla pipeline'u treningowego (odczyt danych, zapis do registry) i serwisu inferencji (tylko odczyt modelu). Żadnych kluczy JSON w repozytorium – Workload Identity / IRSA.
+- **Least privilege (zasada najmniejszych uprawnień):** osobne konta serwisowe dla pipeline'u treningowego (odczyt danych, zapis do registry) i serwisu inferencji (tylko odczyt modelu). Żadnych kluczy JSON w repozytorium – Workload Identity / IRSA.
 - **Sekrety:** Secret Manager / Vault / Kubernetes Secrets (z szyfrowaniem etcd), rotacja kluczy, skanowanie repo (gitleaks, pre-commit).
-- **Szyfrowanie:** at rest (CMEK/KMS dla bucketów z danymi i modelami), in transit (TLS, mTLS w service mesh).
+- **Szyfrowanie:** at rest – dane przechowywane (CMEK/KMS dla bucketów z danymi i modelami), in transit – dane przesyłane (TLS, mTLS w service mesh).
 - **Integralność artefaktów:** podpisuj obrazy i modele (Sigstore/cosign), zapisuj hash modelu w registry, preferuj `safetensors`/ONNX zamiast `pickle`/`joblib` dla modeli z niezaufanych źródeł – deserializacja pickle może wykonać dowolny kod.
 - **Audyt:** każda predykcja w systemach wysokiego ryzyka powinna mieć `request_id`, wersję modelu, wersję cech i znacznik czasu (wymóg AI Act dla systemów high-risk – rejestrowanie zdarzeń).
 
@@ -1004,6 +1174,8 @@ securityContext:
   capabilities:
     drop: ["ALL"]
 ```
+
+> 💡 **Kluczowe pola:** `runAsNonRoot`/`runAsUser` – proces nie działa jako root; `readOnlyRootFilesystem` – atakujący nie zapisze plików w kontenerze (katalogi tymczasowe montujemy osobno jako `emptyDir`); `allowPrivilegeEscalation: false` – proces nie może zdobyć wyższych uprawnień; `capabilities.drop: ["ALL"]` – odebranie wszystkich specjalnych uprawnień jądra Linux.
 
 ---
 
@@ -1035,15 +1207,15 @@ graph TB
 | Model | Rabat vs on-demand | Ryzyko | Pasuje do |
 |---|---|---|---|
 | On-demand | 0% | Brak | Eksperymenty, nieprzewidywalny ruch |
-| Spot / Preemptible | 60–90% | Wywłaszczenie z ~30 s ostrzeżeniem | Trening z checkpointami, batch scoring, HPO |
+| Spot / Preemptible (maszyny wywłaszczalne) | 60–90% | Wywłaszczenie z ~30 s ostrzeżeniem | Trening z checkpointami, batch scoring, HPO |
 | Committed use / Reserved / Savings Plans | 30–70% | Płacisz nawet bez użycia | Stały ruch serwujący (baseline) |
 | Serverless (Cloud Run, Lambda) | – | Cold start, limity | Rzadki, nieregularny ruch, modele CPU |
 
-**Wzorzec mieszany:** baseline serwowania na instancjach z rezerwacją, szczyty na on-demand (HPA), trening na spot z checkpointem co N kroków. Trening na spot **musi** być wznawialny – zapisuj stan modelu, optymalizatora i pozycję w danych do GCS/S3.
+**Wzorzec mieszany:** baseline (stałe, bazowe obciążenie) serwowania na instancjach z rezerwacją, szczyty na on-demand (HPA), trening na spot z checkpointem co N kroków. Trening na spot **musi** być wznawialny – zapisuj stan modelu, optymalizatora i pozycję w danych do GCS/S3.
 
 ### Unit economics – koszt na 1000 predykcji
 
-Najbardziej użyteczna metryka FinOps dla ML to **koszt na jednostkę biznesową** (1000 predykcji, jeden klient, jedna transakcja). Przykład: węzeł za $0.10/h obsługuje 100 RPS przy 50% wykorzystania → `0.10 / (100 × 3600) × 1000 ≈ $0.00028` na 1000 predykcji. Jeśli ruch spada do 1 RPS, koszt jednostkowy rośnie 100× – dlatego scale-to-zero i współdzielenie węzłów przez wiele modeli (multi-model serving) mają tak duże znaczenie.
+Najbardziej użyteczna metryka FinOps (zarządzania kosztami chmury) dla ML to **koszt na jednostkę biznesową** (1000 predykcji, jeden klient, jedna transakcja). Przykład: węzeł za $0.10/h obsługuje 100 RPS przy 50% wykorzystania → `0.10 / (100 × 3600) × 1000 ≈ $0.00028` na 1000 predykcji. Jeśli ruch spada do 1 RPS, koszt jednostkowy rośnie 100× – dlatego scale-to-zero i współdzielenie węzłów przez wiele modeli (multi-model serving) mają tak duże znaczenie.
 
 ### 5.2 Monitorowanie kosztów
 
@@ -1146,6 +1318,22 @@ print("\nRekomendacje optymalizacji:")
 for rec in recs:
     print(f"  {rec}")
 ```
+
+**Przykładowy wynik:**
+
+```text
+Koszt treningu: $19.84 (79.36 PLN)
+Miesięczny koszt serwowania: $216.0
+Koszt na 1000 żądań: $0.072
+
+Rekomendacje optymalizacji:
+  💡 Użyj Spot/Preemptible VMs do treningu - oszczędność do 80%
+  💡 Skonfiguruj auto-scaling z minReplicas=0 dla środowisk dev/staging
+  ...
+  💡 Monitoruj i usuwaj nieużywane Endpointy
+```
+
+> 💡 **Jak czytać wynik:** trening to `2.48 $/h × 4 h × 2 węzły = 19.84 $`. Serwowanie: `0.10 $/h × 24 × 30 × 3 repliki = 216 $` miesięcznie, co przy 3 mln żądań miesięcznie (100 tys./dzień) daje 0.072 $ na 1000 żądań. Rekomendacja o Committed Use się nie pojawiła, bo koszt jest poniżej progu 500 $. Ceny zapisane w `MLCostTracker` są przykładowe – aktualne sprawdzaj w kalkulatorze dostawcy chmury.
 
 ---
 
@@ -1339,7 +1527,7 @@ graph TB
 4. Wymień trzy zagrożenia bezpieczeństwa specyficzne dla systemów ML.
 5. Jak działa differential privacy i kiedy jest wymagana?
 6. Jakie strategie optymalizacji kosztów zastosujesz dla serwisu ML w chmurze?
-7. **Dyskusja:** Czy model ML powinien być traktowany jako „czarna skrzynka" w kontekście regulacji (GDPR, AI Act)? Jakie są implikacje?
+7. **Dyskusja:** Czy model ML powinien być traktowany jako „czarna skrzynka” w kontekście regulacji (GDPR, AI Act)? Jakie są implikacje?
 8. Na czym polega trade-off latencji i przepustowości w dynamic batchingu? Jak dobrać `max_wait`?
 9. Dlaczego pseudonimizacja HMAC jest lepsza od zwykłego hasha SHA-256 i czy dane pseudonimizowane przestają być danymi osobowymi?
 10. Jakie metryki wybierzesz do autoskalowania modelu serwowanego na GPU i dlaczego nie CPU?
